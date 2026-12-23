@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EBiDAN プロデューサーズ｜TikTok個人＆グループ・配置改善版</title>
+<style>
+  :root {
+    --bg-deep: #090b1a;
+    --glass: rgba(16, 20, 44, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --pink: #ff4fa3;
+    --pink-glow: rgba(255, 79, 163, 0.45);
+    --cyan: #22d3ee;
+    --cyan-glow: rgba(34, 211, 238, 0.4);
+    --gold: #fbbf24;
+    --gold-glow: rgba(251, 191, 36, 0.45);
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --danger: #fb7185;
+    --text: #f8fafc;
+    --text-dim: #cbd5e1;
+    --radius-lg: 22px;
+    --radius-md: 15px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255, 79, 163, 0.24), transparent 40%),
+      radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.22), transparent 42%),
+      radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.28), transparent 48%),
+      linear-gradient(160deg, #070916 0%, #12102f 52%, #1d0e38 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  .bg-stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.5px 1.5px at 32% 68%, rgba(34,211,238,0.5), transparent),
+      radial-gradient(2px 2px at 74% 26%, rgba(255,79,163,0.45), transparent),
+      radial-gradient(1.5px 1.5px at 88% 76%, rgba(251,191,36,0.42), transparent);
+    background-size: 360px 360px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(8, 10, 24, 0.86);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto; padding: 9px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 900; font-size: 15px; color: var(--text);
+    background: none; border: none; padding: 0; cursor: pointer;
+  }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--pink), #a855f7, var(--cyan));
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+    box-shadow: 0 0 16px var(--pink-glow);
+  }
+  .brand .accent {
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .header-meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .header-chip {
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+    font-size: 11.5px; font-weight: 900; color: var(--gold);
+  }
+  .header-chip.stage { color: var(--cyan); border-color: rgba(34,211,238,0.45); }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* Buttons */
+  button { font-family: inherit; cursor: pointer; border: none; transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease; }
+  button:active:not(:disabled) { transform: scale(0.96); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-pill {
+    padding: 7px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: var(--text);
+    border: 1px solid var(--glass-border); font-size: 11.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-pill.on { border-color: rgba(34,211,238,0.6); color: var(--cyan); }
+  .btn-primary {
+    padding: 12px 20px; border-radius: 15px;
+    background: linear-gradient(135deg, var(--pink), #c026d3);
+    color: #fff; font-size: 14px; font-weight: 900;
+    box-shadow: 0 8px 22px var(--pink-glow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-cyan {
+    padding: 10px 15px; border-radius: 13px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: #fff; font-size: 12.5px; font-weight: 800;
+    box-shadow: 0 6px 16px var(--cyan-glow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-gold {
+    padding: 10px 15px; border-radius: 13px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #1e1b4b; font-size: 12.5px; font-weight: 900;
+    box-shadow: 0 6px 16px var(--gold-glow);
+  }
+  .btn-ghost {
+    padding: 9px 13px; border-radius: 12px;
+    background: rgba(255,255,255,0.08); color: var(--text);
+    border: 1px solid var(--glass-border); font-size: 12px; font-weight: 700;
+  }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    max-width: 1120px; margin: 10px auto 0; padding: 0 14px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    position: relative; z-index: 2;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border);
+    color: var(--text-dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--pink), #9333ea);
+    border-color: rgba(255,255,255,0.35); color: #fff;
+    box-shadow: 0 4px 16px var(--pink-glow);
+  }
+
+  main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 12px 14px 40px; }
+  body.in-builder main { padding-bottom: 180px; }
+
+  .glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  }
+  .panel { padding: 18px; }
+  .fade-in { animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .b-pink { background: rgba(255,79,163,0.18); border: 1px solid rgba(255,79,163,0.5); color: #ffadd6; }
+  .b-cyan { background: rgba(34,211,238,0.16); border: 1px solid rgba(34,211,238,0.5); color: #a5f3fc; }
+  .b-gold { background: rgba(251,191,36,0.18); border: 1px solid rgba(251,191,36,0.5); color: #fde68a; }
+  .b-green { background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.5); color: #6ee7b7; }
+  .b-violet { background: rgba(167,139,250,0.2); border: 1px solid rgba(167,139,250,0.5); color: #ddd6fe; }
+  .b-lock { background: rgba(148,163,184,0.16); border: 1px solid rgba(148,163,184,0.35); color: #cbd5e1; }
+  .g-tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; color: #fff; }
+
+  .text-input, select {
+    width: 100%; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--glass-border); background: rgba(0,0,0,0.42);
+    color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700; outline: none;
+  }
+  .text-input:focus, select:focus { border-color: var(--cyan); }
+  select option { background: #141232; color: #fff; }
+
+  /* Builder */
+  .builder-hero {
+    padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .builder-hero h1 { margin: 6px 0 4px; font-size: clamp(20px, 3vw, 27px); font-weight: 900; }
+  .tabs-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+  .tab-chip { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--text-dim); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .tab-chip.active { color: #fff; }
+  .member-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 880px) { .member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .member-card {
+    text-align: left; padding: 10px; border-radius: 13px;
+    background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1);
+    color: var(--text); position: relative;
+  }
+  .member-card.selected {
+    background: rgba(255,79,163,0.18); border-color: var(--pink);
+    box-shadow: 0 0 14px rgba(255,79,163,0.28);
+  }
+  .member-card .role-tags { display: flex; gap: 4px; margin-top: 6px; }
+  .mini-role-btn {
+    padding: 2px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 800;
+    background: rgba(255,255,255,0.12); color: #cbd5e1;
+  }
+  .mini-role-btn.leader { background: var(--gold); color: #1e1b4b; }
+  .mini-role-btn.center { background: var(--pink); color: #fff; }
+
+  /* Sticky Fixed Footer Bar in Builder */
+  .builder-footer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: rgba(11, 14, 34, 0.94);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1.5px solid rgba(255, 79, 163, 0.4);
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.5);
+    padding: 10px 14px 14px;
+  }
+  .builder-footer-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+  }
+  .bf-left { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; }
+  .bf-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .bf-roles { font-size: 11.5px; color: var(--text-dim); font-weight: 700; display: flex; gap: 10px; flex-wrap: wrap; }
+  .bf-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn-confirm-big {
+    padding: 14px 26px; border-radius: 16px;
+    background: linear-gradient(135deg, #ff4fa3, #a855f7, #06b6d4);
+    color: #fff; font-size: 15.5px; font-weight: 900;
+    box-shadow: 0 8px 26px rgba(255, 79, 163, 0.5);
+    white-space: nowrap;
+  }
+  .btn-confirm-big:disabled {
+    background: rgba(148,163,184,0.28); color: #cbd5e1; box-shadow: none;
+  }
+
+  /* 7-Day Week Bar */
+  .week-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 13px; }
+  .wday {
+    padding: 8px 3px; border-radius: 14px; text-align: center;
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .wday.today {
+    background: linear-gradient(155deg, rgba(255,79,163,0.32), rgba(34,211,238,0.26));
+    border-color: var(--gold); box-shadow: 0 0 14px rgba(251,191,36,0.32); transform: translateY(-2px);
+  }
+  .wday.stamped::after {
+    content: "済"; position: absolute; top: 3px; right: 3px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid #fb7185; color: #fb7185;
+    font-size: 8px; font-weight: 900; line-height: 13px;
+    transform: rotate(-12deg); background: rgba(251,113,133,0.14);
+  }
+  .wday .wd-lbl { font-size: 12px; font-weight: 900; }
+  .wday .wd-icons { font-size: 11px; margin-top: 2px; min-height: 14px; }
+
+  /* Dashboard */
+  .dash-hero { padding: 16px 18px; margin-bottom: 13px; }
+  .dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .group-title { margin: 4px 0 0; font-size: clamp(22px, 3.6vw, 31px); font-weight: 900; }
+  .stage-banner {
+    margin: 0 0 12px; padding: 10px 13px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(34,211,238,0.14), rgba(251,191,36,0.12));
+    border: 1px solid rgba(34,211,238,0.35);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 800;
+  }
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kpi { padding: 7px 12px; border-radius: 13px; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.1); min-width: 78px; text-align: center; }
+  .kpi .k-lbl { font-size: 9.5px; color: var(--text-dim); font-weight: 700; }
+  .kpi .k-val { font-size: 17px; font-weight: 900; margin-top: 1px; }
+  .bars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .bars-grid { grid-template-columns: 1fr; } }
+  .bar-head { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; margin-bottom: 4px; }
+  .bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+  /* Home Actions */
+  .actions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 13px; margin-top: 13px; }
+  @media (max-width: 560px) { .actions-grid { grid-template-columns: 1fr; } }
+  .act-card {
+    padding: 16px; border-radius: 18px; text-align: left; color: #fff;
+    border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; gap: 12px;
+  }
+  .act-sched { background: linear-gradient(135deg, rgba(245,158,11,0.9), rgba(234,88,12,0.9)); }
+  .act-next { background: linear-gradient(135deg, rgba(16,185,129,0.88), rgba(13,148,136,0.9)); }
+  .act-tiktok { background: linear-gradient(135deg, rgba(255,0,80,0.88), rgba(0,242,234,0.82)); }
+  .act-ico { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .act-title { font-size: 15px; font-weight: 900; }
+  .act-sub { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  .section-title { margin: 0 0 10px; font-size: 14.5px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .list-scroll { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .log-item, .song-item {
+    padding: 9px 11px; border-radius: 11px; background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.09); font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* Schedule */
+  .group-job-section {
+    padding: 15px; border-radius: 18px; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(168,85,247,0.14));
+    border: 1.5px solid rgba(34,211,238,0.42);
+  }
+  .avatar-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 7px 0 10px; }
+  .mini-av { width: 29px; height: 29px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
+
+  .gjob-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9px; }
+  .ev-card {
+    padding: 12px; border-radius: 14px; background: rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 7px;
+  }
+  .ev-card.today-ev { border-color: var(--gold); box-shadow: 0 0 12px rgba(251,191,36,0.25); }
+  .ev-card.done { opacity: 0.65; border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.1); }
+  .ev-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .day-chip { padding: 2px 8px; border-radius: 7px; font-size: 11px; font-weight: 900; background: rgba(255,255,255,0.16); }
+
+  .sched-members-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 820px) { .sched-members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .sched-members-grid { grid-template-columns: 1fr; } }
+  .sm-card {
+    text-align: left; padding: 13px; border-radius: 17px; color: var(--text);
+    background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.14);
+    display: flex; flex-direction: column; gap: 7px; position: relative; overflow: hidden;
+  }
+  .sm-card:hover { background: rgba(255,255,255,0.13); border-color: var(--cyan); }
+  .sm-card .bar-top { position: absolute; inset: 0 0 auto 0; height: 4px; }
+  .sm-avatar { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #fff; flex-shrink: 0; }
+
+  .today-solo-box {
+    padding: 16px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255,79,163,0.13), rgba(251,191,36,0.09));
+    border: 1.5px solid rgba(255,79,163,0.45);
+    margin-bottom: 14px;
+  }
+  .return-to-group-banner {
+    margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(34,211,238,0.2), rgba(16,185,129,0.2));
+    border: 1.5px solid rgba(34,211,238,0.55);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  /* Sticky Floating Back Bar for Member Detail */
+  .sched-sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 44;
+    background: rgba(11, 14, 34, 0.94);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1.5px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+    padding: 10px 14px 14px;
+  }
+  .sched-sticky-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  body.in-sched-detail main { padding-bottom: 92px; }
+  .action-choices-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  @media (max-width: 520px) { .action-choices-grid { grid-template-columns: 1fr; } }
+  .choice-card {
+    padding: 11px; border-radius: 13px; text-align: left; color: var(--text);
+    background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.14);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .choice-card:hover:not(:disabled) { border-color: var(--cyan); background: rgba(34,211,238,0.14); }
+  .choice-card.locked { opacity: 0.5; cursor: not-allowed; }
+  .choice-card.tiktok-solo { border-color: rgba(255, 0, 80, 0.5); background: linear-gradient(135deg, rgba(255,0,80,0.16), rgba(0,242,234,0.12)); }
+  .unlock-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 6px; }
+
+  /* Records Sub-tabs */
+  .sub-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 13px; scrollbar-width: none; }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab {
+    padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border);
+    color: var(--text-dim); white-space: nowrap;
+  }
+  .sub-tab.active { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: rgba(255,255,255,0.35); }
+
+  /* Trophies */
+  .trophy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .trophy-grid { grid-template-columns: 1fr; } }
+  .trophy { padding: 10px; border-radius: 12px; display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); opacity: 0.5; }
+  .trophy.done { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.48); opacity: 1; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(6, 8, 20, 0.84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-box {
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    background: linear-gradient(160deg, #1b173c 0%, #0f1228 100%);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 26px; padding: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6); animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  /* Stamp Book */
+  .stamp-book {
+    background: linear-gradient(160deg, #fffdf7, #f5ecd7);
+    color: #1e293b; border-radius: 18px; padding: 15px;
+    border: 3px solid #d6c5a3; margin: 12px 0 15px;
+  }
+  .stamp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+  .stamp-cell {
+    aspect-ratio: 1 / 1.15; border-radius: 11px;
+    border: 2px dashed #b8a581; background: rgba(255,255,255,0.7);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; font-weight: 900; font-size: 12px; color: #475569;
+  }
+  .stamp-cell.target { border: 2.5px solid #e11d48; background: #fff1f2; color: #be123c; }
+  .stamp-mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2.5px solid #e11d48; color: #e11d48;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    font-size: 10px; font-weight: 900; line-height: 1;
+    transform: rotate(-14deg); background: rgba(225,29,72,0.08);
+  }
+  .stamp-mark.pop { animation: stampDrop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+  @keyframes stampDrop { 0% { transform: scale(2.8) rotate(-32deg); opacity: 0; } 65% { transform: scale(0.9) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-14deg); opacity: 1; } }
+  .ink-ripple { position: absolute; inset: 4px; border-radius: 50%; border: 3px solid rgba(225,29,72,0.7); animation: rippleOut 0.55s ease-out forwards; pointer-events: none; }
+  @keyframes rippleOut { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+
+  /* Notebook Diary */
+  .diary-note {
+    background: linear-gradient(180deg, #fffdf7 0%, #f7efe0 100%);
+    color: #1e293b; border-radius: 18px; padding: 18px;
+    border: 2.5px solid #d6c5a3; margin: 12px 0 16px; text-align: left;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .diary-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1.5px dashed #cbd5e1; }
+  .diary-text {
+    font-size: 13.5px; font-weight: 700; line-height: 1.8; color: #334155;
+    background-image: repeating-linear-gradient(transparent, transparent 24px, rgba(148,163,184,0.25) 25px);
+    padding: 2px 4px;
+  }
+  .unfin-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; margin: 12px 0 16px; text-align: left; }
+  .unfin-item {
+    padding: 9px 11px; border-radius: 11px;
+    background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.35);
+    font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* Live Stage */
+  .live-stage { position: fixed; inset: 0; z-index: 75; background: radial-gradient(circle at 50% 25%, #2d1457, #0b0d1e 72%); display: flex; flex-direction: column; overflow: hidden; }
+  .live-stage.fever { background: radial-gradient(circle at 50% 35%, #66420a, #2b1448 65%, #0e0b1f 100%); }
+  .live-hud { padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.42); border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .live-canvas-wrap { flex: 1; position: relative; min-height: 0; }
+  #live-canvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+  .live-call-banner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 5px 15px; border-radius: 999px; background: rgba(0,0,0,0.48); border: 1px solid rgba(255,255,255,0.16); font-size: 12px; font-weight: 800; color: var(--cyan); white-space: nowrap; pointer-events: none; }
+  .live-controls { padding: 10px 14px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(0,0,0,0.56); border-top: 1px solid rgba(255,255,255,0.12); }
+  .lane-btn { padding: 16px 8px; border-radius: 16px; color: #fff; font-size: 16px; font-weight: 900; border: 2px solid rgba(255,255,255,0.28); display: flex; flex-direction: column; align-items: center; gap: 2px; user-select: none; }
+  .lane-btn small { font-size: 10px; opacity: 0.85; font-weight: 700; }
+  .lane-0 { background: rgba(255,79,163,0.35); border-color: var(--pink); }
+  .lane-1 { background: rgba(34,211,238,0.35); border-color: var(--cyan); }
+  .lane-2 { background: rgba(251,191,36,0.35); border-color: var(--gold); }
+  .lane-btn.hit { transform: scale(0.94); filter: brightness(1.5); }
+
+  /* Interview */
+  .timer-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 10px 0 12px; }
+  .timer-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); transition: width 0.08s linear; }
+  .timer-fill.warn { background: linear-gradient(90deg, var(--gold), var(--danger)); }
+  .q-box { padding: 14px; border-radius: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.12); font-size: 14px; font-weight: 800; line-height: 1.5; margin-bottom: 12px; }
+  .iv-choice { width: 100%; text-align: left; padding: 12px 13px; border-radius: 13px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
+  .iv-choice:hover:not(:disabled) { background: rgba(34,211,238,0.2); border-color: var(--cyan); }
+
+  /* Dance Timing Rhythm Game */
+  .dance-track-wrap {
+    position: relative; height: 76px; border-radius: 18px;
+    background: linear-gradient(90deg, rgba(15,23,42,0.9), rgba(49,18,84,0.85), rgba(15,23,42,0.9));
+    border: 2px solid rgba(34,211,238,0.45);
+    overflow: hidden; margin: 14px 0;
+  }
+  .dance-target-zone {
+    position: absolute; top: 6px; bottom: 6px; left: 22%; width: 54px;
+    transform: translateX(-50%); border-radius: 14px;
+    border: 3px solid var(--gold); background: rgba(251,191,36,0.16);
+    box-shadow: 0 0 18px rgba(251,191,36,0.45);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: var(--gold);
+  }
+  .dance-note {
+    position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; margin-left: -20px;
+    border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--cyan));
+    border: 2.5px solid #fff; box-shadow: 0 0 14px var(--pink-glow);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff;
+  }
+  .dance-hit-flash {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 22% 50%, rgba(251,191,36,0.5), transparent 60%);
+    opacity: 0; transition: opacity 0.12s ease;
+  }
+  .dance-hit-flash.show { opacity: 1; }
+
+  /* TikTok LIVE Overlay (Smartphone Style) */
+  .tiktok-overlay {
+    position: fixed; inset: 0; z-index: 78;
+    background: rgba(5, 7, 18, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; padding: 10px;
+  }
+  .tiktok-phone {
+    width: 100%; max-width: 400px; height: 92vh; max-height: 760px;
+    border-radius: 30px; overflow: hidden; position: relative;
+    background: linear-gradient(180deg, #1b0a2a 0%, #090c18 48%, #071622 100%);
+    border: 2px solid rgba(255,255,255,0.24);
+    box-shadow: 0 0 40px rgba(255,0,80,0.28), 0 0 40px rgba(0,242,234,0.22);
+    display: flex; flex-direction: column;
+  }
+  .tt-top {
+    padding: 12px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent); z-index: 3;
+  }
+  .tt-profile { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.45); padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
+  .tt-av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; border: 1.5px solid #ff0050; }
+  .tt-live-badge {
+    padding: 2px 7px; border-radius: 6px; background: #ff0050; color: #fff;
+    font-size: 9.5px; font-weight: 900; animation: ttBlink 1.1s infinite;
+  }
+  @keyframes ttBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .tt-stats { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 900; }
+  .tt-stat-pill { padding: 4px 8px; border-radius: 999px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.18); }
+
+  .tt-buzz-wrap { padding: 0 14px 6px; z-index: 3; }
+  .tt-buzz-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .tt-buzz-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #00f2ea, #ff0050, #fbbf24); transition: width 0.3s ease; }
+
+  .tt-stage {
+    flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px 14px; overflow: hidden; user-select: none; cursor: pointer;
+  }
+  .tt-member-card {
+    width: 116px; height: 116px; border-radius: 32px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 900; color: #fff;
+    border: 3px solid rgba(255,255,255,0.6);
+    box-shadow: 0 0 28px rgba(0,242,234,0.35), 0 0 28px rgba(255,0,80,0.3);
+    margin-bottom: 10px;
+  }
+  .tt-heart-float {
+    position: absolute; bottom: 16px; right: 20px; font-size: 22px; pointer-events: none;
+    animation: heartRise 1.1s ease-out forwards;
+  }
+  @keyframes heartRise {
+    0% { transform: translateY(0) scale(0.7); opacity: 1; }
+    100% { transform: translateY(-140px) translateX(-20px) scale(1.25); opacity: 0; }
+  }
+  .tt-comments {
+    width: 100%; max-height: 115px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+    padding: 6px 12px; z-index: 3;
+  }
+  .tt-cmt {
+    align-self: flex-start; max-width: 90%;
+    padding: 4px 9px; border-radius: 11px;
+    background: rgba(0,0,0,0.52); border: 1px solid rgba(255,255,255,0.1);
+    font-size: 11.5px; font-weight: 700; line-height: 1.3;
+  }
+  .tt-cmt.hype { border-color: rgba(0,242,234,0.55); background: rgba(0,242,234,0.14); color: #cffafe; }
+  .tt-cmt.bad { border-color: rgba(251,113,133,0.55); background: rgba(251,113,133,0.16); color: #ffe4e6; }
+
+  .tt-event-box {
+    padding: 12px 14px 16px; background: rgba(10,12,26,0.94);
+    border-top: 1.5px solid rgba(255,255,255,0.18); z-index: 4;
+  }
+  .tt-choice-btn {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 12.5px; font-weight: 800; margin-top: 6px;
+  }
+  .tt-choice-btn:hover:not(:disabled) { border-color: #00f2ea; background: rgba(0,242,234,0.16); }
+
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100;
+    padding: 10px 18px; border-radius: 999px; background: rgba(15,23,42,0.95);
+    border: 1px solid rgba(34,211,238,0.55); color: #fff; font-size: 12.5px; font-weight: 800;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.48); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="bg-stars"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <button class="brand" onclick="onBrandClick()">
+      <span class="brand-icon">★</span>
+      <span>EBiDAN <span class="accent">プロデューサーズ</span></span>
+    </button>
+    <div id="header-meta" class="header-meta hidden">
+      <span id="hc-stage" class="header-chip stage">ステージ1：モール期</span>
+      <span id="hc-date" class="header-chip">第1週・月曜日</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-sound" class="btn-pill on" onclick="toggleSound()">
+        <span id="sound-icon">🔊</span><span id="sound-label">SE ON</span>
+      </button>
+      <button id="btn-reedit" class="btn-pill hidden" onclick="openBuilder(true)">👥 再編成</button>
+      <button id="btn-reset" class="btn-pill" onclick="openModal('modal-reset')">🔄 リセット</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav id="nav-tabs" class="nav-tabs hidden">
+  <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">🏠 ホーム</button>
+  <button class="nav-tab" data-tab="schedule" onclick="switchTab('schedule')">📅 スケジュール</button>
+  <button class="nav-tab" data-tab="members" onclick="switchTab('members')">👥 メンバー</button>
+  <button class="nav-tab" data-tab="records" onclick="switchTab('records')">💿 記録＆実績</button>
+</nav>
+
+<main>
+  <!-- 1. BUILDER VIEW -->
+  <section id="view-builder" class="hidden fade-in">
+    <div class="glass-card builder-hero">
+      <div>
+        <span class="badge b-pink">★ 最新10グループ・全67名完全収録</span>
+        <h1>オリジナルグループを結成しよう</h1>
+        <p style="margin:0;font-size:12.5px;color:var(--text-dim);">最初は地下スタジオ自主練＆ショッピングモールからスタート！2〜9名を選んで下の「このグループにする！」を押してください。</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-cyan" onclick="randomGroup()">🎲 おまかせ結成</button>
+        <button class="btn-ghost" onclick="clearSelection()">クリア</button>
+        <button id="btn-cancel-edit" class="btn-ghost hidden" onclick="switchTab('home')">キャンセル</button>
+      </div>
+    </div>
+
+    <div class="glass-card panel">
+      <input id="search-input" class="text-input" style="margin-bottom:10px;" type="text" placeholder="🔍 メンバー名・グループ名・役割で検索..." oninput="renderMemberGrid()">
+      <div id="builder-tabs" class="tabs-scroll"></div>
+      <div id="member-grid" class="member-grid"></div>
+    </div>
+  </section>
+
+  <!-- 2. HOME TAB -->
+  <section id="tab-home" class="hidden fade-in">
+    <div id="week-bar-home" class="week-bar"></div>
+
+    <div class="glass-card dash-hero">
+      <div class="dash-top">
+        <div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span id="dash-stage-badge" class="badge b-cyan">ステージ1</span>
+            <span id="dash-lv" class="badge b-gold">Lv.1</span>
+            <span id="dash-chem" class="badge b-violet">絆 +0%</span>
+            <span id="dash-date-label" style="font-size:12px;color:var(--text-dim);font-weight:800;"></span>
+          </div>
+          <h1 id="dash-name" class="group-title">グループ名</h1>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="k-lbl">総ファン数</div><div id="dash-fans" class="k-val" style="color:var(--gold);">100</div></div>
+          <div class="kpi"><div class="k-lbl">今週残りG仕事</div><div id="dash-gleft" class="k-val" style="color:var(--cyan);">2件</div></div>
+          <div class="kpi"><div class="k-lbl">総合力</div><div id="dash-power" class="k-val" style="color:var(--pink);">0</div></div>
+        </div>
+      </div>
+
+      <div id="dash-stage-banner" class="stage-banner"></div>
+
+      <div class="bars-grid">
+        <div>
+          <div class="bar-head"><span style="color:var(--cyan);">★ EXPゲージ</span><span id="dash-exp-text">0 / 90</span></div>
+          <div class="bar-track"><div id="dash-exp-bar" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--cyan),#818cf8);"></div></div>
+        </div>
+        <div>
+          <div class="bar-head"><span style="color:var(--emerald);">❤ グループ体力</span><span id="dash-hp-text">100 / 100</span></div>
+          <div class="bar-track"><div id="dash-hp-bar" class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--emerald),var(--cyan));"></div></div>
+        </div>
+      </div>
+
+      <!-- Home: Main Buttons -->
+      <div class="actions-grid">
+        <button class="act-card act-sched" onclick="switchTab('schedule')">
+          <div class="act-ico">📅</div>
+          <div>
+            <div class="act-title">スケジュール帳を開く</div>
+            <div class="act-sub">自主練・モールリリイベ〜ドーム＆本日のソロ予定</div>
+          </div>
+        </button>
+        <button class="act-card act-next" onclick="requestAdvanceDay()">
+          <div class="act-ico">📆</div>
+          <div>
+            <div class="act-title" id="next-day-title">次の日へ（火曜）</div>
+            <div class="act-sub" id="next-day-sub">未完了チェック＆振り返り日記のあと日付スタンプ！</div>
+          </div>
+        </button>
+        <button class="act-card act-tiktok" style="grid-column: 1 / -1;" onclick="startTikTokLive(null, null)">
+          <div class="act-ico">📱</div>
+          <div>
+            <div class="act-title">公式TikTok配信（グループLIVE）</div>
+            <div class="act-sub">全4ラウンド！神対応＆ハプニング・ピンチ対処で同接＆バズりを伸ばそう！（個人配信はスケジュールから）</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="glass-card panel">
+        <h3 class="section-title"><span>📊 グループ総合5軸レーダーチャート</span></h3>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div id="dash-radar" style="width:168px;height:168px;margin:0 auto;flex-shrink:0;"></div>
+          <div id="dash-stats" style="flex:1;min-width:160px;"></div>
+        </div>
+      </div>
+      <div class="glass-card panel">
+        <h3 class="section-title"><span>🎤 今週のグループ仕事</span><button class="btn-pill" onclick="switchTab('schedule')">一覧へ →</button></h3>
+        <div id="home-gjobs-preview" class="list-scroll"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SCHEDULE TAB -->
+  <section id="tab-schedule" class="hidden fade-in">
+    <div id="week-bar-sched" class="week-bar"></div>
+
+    <div class="glass-card panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <span id="sched-date-badge" class="badge b-cyan">第1週・月曜日</span>
+          <h1 style="margin:5px 0 2px;font-size:clamp(20px,3vw,26px);font-weight:900;">📅 週間スケジュール</h1>
+          <p id="sched-stage-desc" style="margin:0;font-size:12px;color:var(--text-dim);">ステージが上がると仕事の数と会場ランクが豪華になります！</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-gold" id="sched-next-day-btn" onclick="requestAdvanceDay()">次の日へ →</button>
+          <button class="btn-ghost" onclick="requestAdvanceWeek()">次の週へ ⏩</button>
+        </div>
+      </div>
+
+      <!-- ALL Group Jobs for the Week -->
+      <div class="group-job-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="margin:0;font-size:16px;font-weight:900;color:var(--cyan);">🎤 今週のグループ仕事（全員参加・全件表示）</h2>
+          <span id="shared-gjob-count" class="badge b-cyan"></span>
+        </div>
+        <div id="shared-avatar-row" class="avatar-row"></div>
+        <div id="shared-group-jobs" class="gjob-grid"></div>
+      </div>
+
+      <!-- Member List -->
+      <div id="sched-member-list-wrap">
+        <h2 style="margin:0 0 10px;font-size:15px;font-weight:900;">👤 メンバー別スケジュール（個人TikTok配信＆自主練 → Lvアップでソロ仕事解放！）</h2>
+        <div id="sched-members-grid" class="sched-members-grid"></div>
+      </div>
+
+      <!-- Selected Member Detail (REORDERED: Solo TOP -> Return Banner -> Group BOTTOM) -->
+      <div id="sched-detail-wrap" class="hidden fade-in">
+        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <button class="btn-ghost" onclick="backToSchedMembers()">◀ メンバー一覧に戻る</button>
+          <button class="btn-cyan" style="padding:7px 12px;font-size:11.5px;" onclick="scrollToGroupSection()">👇 下の全体（グループ仕事）へ</button>
+        </div>
+        <div id="sched-detail-head" style="margin-bottom:12px;"></div>
+
+        <!-- Upper: TODAY's Solo Job (Practice + Personal TikTok LIVE + Unlocked Solo Offers) -->
+        <div id="sd-today-solo-box" class="today-solo-box"></div>
+
+        <!-- Lower: ALL Group Jobs (Returns here after solo job completes!) -->
+        <div id="sd-group-section" class="group-job-section" style="margin-bottom:0;">
+          <h3 style="margin:0 0 9px;font-size:15px;font-weight:900;color:var(--cyan);">🎤 今週のグループ仕事（全体・全員参加）</h3>
+          <div id="sd-group-list" class="gjob-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MEMBERS TAB -->
+  <section id="tab-members" class="hidden fade-in">
+    <div class="glass-card panel">
+      <h2 style="margin:0 0 12px;font-size:18px;font-weight:900;">👥 メンバー個別ステータス＆ソロ解放状況</h2>
+      <div id="members-status-grid" class="sched-members-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. RECORDS & TROPHIES TAB -->
+  <section id="tab-records" class="hidden fade-in">
+    <div class="glass-card panel">
+      <div class="sub-tabs" id="rec-sub-tabs">
+        <button class="sub-tab active" data-sub="diary" onclick="switchRecSub('diary')">📔 日記ログ</button>
+        <button class="sub-tab" data-sub="logs" onclick="switchRecSub('logs')">📝 活動ログ</button>
+        <button class="sub-tab" data-sub="songs" onclick="switchRecSub('songs')">💿 ディスコグラフィ</button>
+        <button class="sub-tab" data-sub="trophies" onclick="switchRecSub('trophies')">🏆 実績トロフィー</button>
+      </div>
+
+      <div id="rec-pane-diary">
+        <h3 class="section-title"><span>📔 1日の振り返り日記ログ</span><span id="rec-diary-count" class="badge b-violet">0件</span></h3>
+        <div id="rec-diaries" class="list-scroll" style="max-height:460px;"></div>
+      </div>
+      <div id="rec-pane-logs" class="hidden">
+        <h3 class="section-title"><span>📝 活動ログ</span><span style="font-size:11px;color:var(--text-dim);">自動セーブ済</span></h3>
+        <div id="rec-logs" class="list-scroll" style="max-height:460px;"></div>
+      </div>
+      <div id="rec-pane-songs" class="hidden">
+        <h3 class="section-title"><span>💿 ディスコグラフィ（ライブ・リリイベ披露曲）</span><span id="rec-song-count" class="badge b-pink">0曲</span></h3>
+        <div id="rec-songs" class="list-scroll" style="max-height:460px;"></div>
+      </div>
+      <div id="rec-pane-trophies" class="hidden">
+        <h3 class="section-title"><span>🏆 実績トロフィー</span><span id="rec-trophy-count" class="badge b-gold">0 / 10</span></h3>
+        <div id="rec-trophies" class="trophy-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FIXED BOTTOM BAR IN BUILDER -->
+<div id="builder-footer" class="builder-footer hidden">
+  <div class="builder-footer-inner">
+    <div class="bf-left">
+      <div class="bf-top">
+        <span id="bf-count" class="badge b-pink">0 / 9名</span>
+        <input id="input-group-name" class="text-input" style="max-width:240px;padding:7px 10px;font-size:12.5px;" type="text" maxlength="24" placeholder="グループ名を入力（例：STARLIGHT）">
+      </div>
+      <div id="bf-roles" class="bf-roles">👑 リーダー：未定 ｜ ⭐ センター：未定</div>
+    </div>
+    <div class="bf-right">
+      <button id="btn-confirm-group" class="btn-confirm-big" onclick="confirmGroup()" disabled>
+        あと2人選んでください
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FIXED BOTTOM BAR IN MEMBER SCHEDULE DETAIL -->
+<div id="sched-sticky-bar" class="sched-sticky-bar hidden">
+  <div class="sched-sticky-inner">
+    <button class="btn-ghost" style="flex:1;" onclick="backToSchedMembers()">◀ メンバー一覧に戻る</button>
+    <button class="btn-cyan" style="flex:1;" onclick="scrollToGroupSection()">👇 下の全体へ</button>
+  </div>
+</div>
+
+<!-- ① UNFINISHED WORK CHECK MODAL -->
+<div id="modal-unfin" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <span class="badge b-pink" style="margin-bottom:6px;">⚠️ 未完了チェック</span>
+    <h2 style="margin:4px 0 4px;font-size:20px;font-weight:900;">まだ終わっていない仕事があります！</h2>
+    <p id="unfin-sub" style="margin:0;font-size:12px;color:var(--text-dim);"></p>
+    <div id="unfin-list" class="unfin-list"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-ghost" style="flex:1;" onclick="closeModal('modal-unfin'); switchTab('schedule');">戻ってスケジュールを開く</button>
+      <button class="btn-primary" style="flex:1;" onclick="proceedAfterUnfin()">そのまま日記へ進む →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ② DAILY DIARY MODAL -->
+<div id="modal-diary" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <span class="badge b-violet" style="margin-bottom:6px;">📔 1日の振り返り日記</span>
+    <h2 id="diary-modal-title" style="margin:4px 0 2px;font-size:20px;font-weight:900;">〇〇の日記</h2>
+    <div class="diary-note">
+      <div class="diary-head">
+        <div id="diary-avatar" class="sm-avatar" style="width:42px;height:42px;font-size:18px;"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="diary-group-tag" class="g-tag"></span>
+            <strong id="diary-member-name" style="font-size:15px;color:#0f172a;"></strong>
+          </div>
+          <div id="diary-date" style="font-size:11px;font-weight:800;color:#64748b;margin-top:2px;"></div>
+        </div>
+      </div>
+      <div id="diary-body" class="diary-text"></div>
+    </div>
+    <button class="btn-primary" style="width:100%;font-size:15px;padding:14px;" onclick="finishDiaryAndAdvance()">
+      スタンプ帳へ進む →
+    </button>
+  </div>
+</div>
+
+<!-- ③ DATE STAMP MODAL -->
+<div id="modal-stamp" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <span class="badge b-gold" style="margin-bottom:6px;">📅 TODAY'S STAMP</span>
+    <h2 id="stamp-title" style="margin:4px 0 4px;font-size:22px;font-weight:900;">第1週・月曜日</h2>
+    <p style="margin:0;font-size:12.5px;color:var(--text-dim);">手帳に今日の日付スタンプを押して、1日をスタートしよう！</p>
+    <div class="stamp-book">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#475569;">
+        <span id="sb-week">WEEK 1</span><span>EBiDAN 活動手帳</span>
+      </div>
+      <div id="stamp-grid" class="stamp-grid"></div>
+    </div>
+    <button id="btn-do-stamp" class="btn-primary" style="width:100%;font-size:16px;padding:15px;" onclick="pressDateStamp()">
+      💮 日付スタンプを押す！
+    </button>
+    <button id="btn-after-stamp" class="btn-cyan hidden" style="width:100%;font-size:15px;padding:14px;" onclick="closeStampAndStartDay()">
+      今日の活動へGO！ →
+    </button>
+  </div>
+</div>
+
+<!-- STAGE RANK UP MODAL -->
+<div id="modal-stage-up" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:48px;margin-bottom:4px;">🎊</div>
+    <span class="badge b-gold">STAGE UP!! 新会場＆新仕事解放</span>
+    <h2 id="su-title" style="margin:8px 0 6px;font-size:23px;font-weight:900;">ステージ2へ昇格！</h2>
+    <p id="su-desc" style="font-size:13px;color:var(--text-dim);margin:0 0 14px;line-height:1.55;"></p>
+    <div id="su-jobs" style="text-align:left;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;"></div>
+    <button class="btn-primary" style="width:100%;" onclick="closeModal('modal-stage-up')">最高！新しいステージへ進む！</button>
+  </div>
+</div>
+
+<!-- NEW WEEK PREVIEW MODAL -->
+<div id="modal-weekly" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:40px;margin-bottom:4px;">📅</div>
+    <span class="badge b-gold">NEW WEEK SCHEDULE</span>
+    <h2 id="wk-title" style="margin:6px 0 6px;font-size:22px;font-weight:900;">第2週 スタート！</h2>
+    <p id="wk-desc" style="font-size:12.5px;color:var(--text-dim);margin:0 0 12px;"></p>
+    <div id="wk-lineup" style="text-align:left;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;"></div>
+    <button class="btn-primary" style="width:100%;" onclick="closeModal('modal-weekly'); openStampModal();">
+      新しい週へ！日付スタンプを押す 💮
+    </button>
+  </div>
+</div>
+
+<!-- GROUP JOB RESULT MODAL -->
+<div id="modal-group-result" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="text-align:center;margin-bottom:10px;">
+      <span class="badge b-gold">ALL MEMBERS CLEAR!</span>
+      <h2 id="gr-title" style="margin:6px 0 6px;font-size:21px;font-weight:900;"></h2>
+      <div id="gr-chips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;"></div>
+    </div>
+    <div id="gr-comments" class="list-scroll" style="max-height:260px;margin:12px 0 14px;"></div>
+    <button class="btn-primary" style="width:100%;" onclick="closeModal('modal-group-result')">OK！最高！</button>
+  </div>
+</div>
+
+<!-- SONG INPUT MODAL -->
+<div id="modal-song" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-song')">
+  <div class="modal-box">
+    <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;">🎵 披露する曲名を決めよう！</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--text-dim);">約20秒の3レーン星キャッチ音ゲー！タップまたは <strong>D / F / J / Space</strong> でキャッチ！</p>
+    <input id="input-song-title" class="text-input" type="text" maxlength="28" value="全力☆エビダン">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;">
+      <button class="badge b-pink" style="cursor:pointer;" onclick="setSongPreset('全力☆エビダン')">全力☆エビダン</button>
+      <button class="badge b-pink" style="cursor:pointer;" onclick="setSongPreset('夜明けのスターライト')">夜明けのスターライト</button>
+      <button class="badge b-pink" style="cursor:pointer;" onclick="setSongPreset('モールの約束')">モールの約束</button>
+      <button class="badge b-pink" style="cursor:pointer;" onclick="setSongPreset('夢のドームへ')">夢のドームへ</button>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-ghost" style="flex:1;" onclick="closeModal('modal-song')">やめる</button>
+      <button class="btn-primary" style="flex:2;" onclick="startLiveGame()">ステージ開幕！★</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE STAGE -->
+<div id="live-stage" class="live-stage hidden">
+  <div class="live-hud">
+    <div>
+      <div id="live-song-label" style="font-size:13px;font-weight:900;color:var(--pink);">♪ 曲名</div>
+      <div id="live-time-label" style="font-size:11px;color:var(--text-dim);font-weight:700;">残り 20秒</div>
+    </div>
+    <div style="text-align:center;">
+      <div id="live-combo" style="font-size:20px;font-weight:900;color:var(--gold);">0 COMBO</div>
+      <div id="live-fever-label" style="font-size:10px;font-weight:900;color:var(--gold);visibility:hidden;">🔥 FEVER x1.5</div>
+    </div>
+    <div style="text-align:right;">
+      <div id="live-score" style="font-size:20px;font-weight:900;color:var(--cyan);">0</div>
+      <button class="btn-pill" style="padding:3px 9px;font-size:10px;" onclick="abortLive()">中断</button>
+    </div>
+  </div>
+  <div class="live-canvas-wrap">
+    <canvas id="live-canvas"></canvas>
+    <div id="live-call" class="live-call-banner">★ タイミングよく星をキャッチ！ ★</div>
+  </div>
+  <div class="live-controls">
+    <button class="lane-btn lane-0" id="lane-btn-0" onpointerdown="hitLane(0)">★<small>D / LEFT</small></button>
+    <button class="lane-btn lane-1" id="lane-btn-1" onpointerdown="hitLane(1)">★<small>F / SPACE</small></button>
+    <button class="lane-btn lane-2" id="lane-btn-2" onpointerdown="hitLane(2)">★<small>J / RIGHT</small></button>
+  </div>
+</div>
+
+<!-- INTERVIEW MODAL -->
+<div id="modal-interview" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span id="iv-progress" class="badge b-cyan">🎤 取材 1 / 4</span>
+      <span id="iv-timer-num" style="font-size:18px;font-weight:900;color:var(--cyan);">8.0s</span>
+    </div>
+    <div class="timer-track"><div id="iv-tbar" class="timer-fill" style="width:100%;"></div></div>
+    <div id="iv-question" class="q-box"></div>
+    <div id="iv-choices"></div>
+    <div id="iv-feedback" class="hidden" style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.08);margin-top:8px;">
+      <div id="iv-fb-badge" style="font-size:14px;font-weight:900;margin-bottom:4px;"></div>
+      <div id="iv-fb-reporter" style="font-size:12.5px;color:var(--text-dim);"></div>
+      <button id="iv-next-btn" class="btn-cyan" style="width:100%;margin-top:10px;" onclick="nextInterviewQ()">次へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div id="modal-reset" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-reset')">
+  <div class="modal-box" style="text-align:center;max-width:380px;">
+    <div style="font-size:36px;margin-bottom:6px;">⚠️</div>
+    <h2 style="margin:0 0 8px;font-size:18px;font-weight:900;">データをリセットしますか？</h2>
+    <p style="font-size:12px;color:var(--text-dim);margin:0 0 16px;">グループ編成・ステージ進捗・スタンプ帳・日記・曲記録がすべて初期化されます。</p>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-ghost" style="flex:1;" onclick="closeModal('modal-reset')">やめる</button>
+      <button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#f43f5e,#be123c);" onclick="executeReset()">リセット</button>
+    </div>
+  </div>
+</div>
+
+<!-- DANCE PRACTICE TIMING RHYTHM MODAL -->
+<div id="modal-dance" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <span class="badge b-cyan">💃 ダンス自主練リズムゲーム</span>
+    <h2 id="dn-title" style="margin:6px 0 4px;font-size:20px;font-weight:900;">タイミングよくタップ！</h2>
+    <p style="margin:0;font-size:12px;color:var(--text-dim);">光るノーツが黄色の枠に重なった瞬間に <strong>TAP! / スペースキー</strong>！（全10ノーツ）</p>
+    <div style="display:flex;justify-content:space-between;margin:10px 4px 0;font-size:13px;font-weight:900;">
+      <span id="dn-progress" style="color:var(--cyan);">ノーツ 0 / 10</span>
+      <span id="dn-combo" style="color:var(--gold);">0 COMBO</span>
+      <span id="dn-score" style="color:var(--pink);">0 pt</span>
+    </div>
+    <div class="dance-track-wrap" id="dance-track">
+      <div class="dance-hit-flash" id="dance-flash"></div>
+      <div class="dance-target-zone">TAP!</div>
+      <div id="dance-notes-layer"></div>
+    </div>
+    <div id="dn-judge" style="font-size:18px;font-weight:900;min-height:26px;color:var(--gold);margin-bottom:10px;">準備OK？</div>
+    <button id="btn-dance-tap" class="btn-primary" style="width:100%;font-size:16px;padding:15px;" onpointerdown="hitDanceNote()">
+      💃 TAP!（スペースキー）
+    </button>
+    <button class="btn-ghost" style="width:100%;margin-top:8px;" onclick="abortDanceGame()">中断する</button>
+  </div>
+</div>
+
+<!-- TIKTOK LIVE OVERLAY -->
+<div id="tiktok-overlay" class="tiktok-overlay hidden">
+  <div class="tiktok-phone">
+    <div class="tt-top">
+      <div class="tt-profile">
+        <div id="tt-group-av" class="tt-av" style="background:#ff0050;">★</div>
+        <div>
+          <div id="tt-group-name" style="font-size:11.5px;font-weight:900;line-height:1.1;">グループ名</div>
+          <div style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+            <span class="tt-live-badge">LIVE</span>
+            <span id="tt-round-label" style="font-size:9.5px;color:#cbd5e1;font-weight:800;">1 / 4</span>
+          </div>
+        </div>
+      </div>
+      <div class="tt-stats">
+        <span class="tt-stat-pill">👁️ <span id="tt-viewers">120</span></span>
+        <span class="tt-stat-pill">❤️ <span id="tt-likes">350</span></span>
+        <button class="btn-pill" style="padding:3px 8px;font-size:10px;" onclick="abortTikTok()">終了</button>
+      </div>
+    </div>
+
+    <div class="tt-buzz-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-bottom:2px;">
+        <span style="color:#00f2ea;">🔥 バズり度</span>
+        <span id="tt-buzz-pct" style="color:var(--gold);">20%</span>
+      </div>
+      <div class="tt-buzz-track"><div id="tt-buzz-fill" class="tt-buzz-fill"></div></div>
+    </div>
+
+    <div class="tt-stage" id="tt-stage" onclick="spawnTikTokHeart()">
+      <div id="tt-member-card" class="tt-member-card" style="background:#2563eb;">★</div>
+      <div id="tt-member-caption" style="font-size:13px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,0.8);"></div>
+      <div style="font-size:10.5px;color:rgba(255,255,255,0.75);margin-top:3px;">画面タップでハートを飛ばそう！❤️</div>
+    </div>
+
+    <div id="tt-comments" class="tt-comments"></div>
+
+    <div class="tt-event-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;margin-bottom:4px;">
+        <span id="tt-event-badge" style="color:#00f2ea;">💬 ファンコメント対応</span>
+        <span id="tt-timer-num" style="color:var(--gold);">9.0s</span>
+      </div>
+      <div class="timer-track" style="height:6px;margin:4px 0 8px;"><div id="tt-tbar" class="timer-fill" style="width:100%;"></div></div>
+      <div id="tt-prompt" style="font-size:13px;font-weight:900;line-height:1.4;margin-bottom:6px;"></div>
+      <div id="tt-choices"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIKTOK RESULT MODAL -->
+<div id="modal-tt-result" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <span id="ttr-badge" class="badge b-pink">📱 TikTok LIVE 配信終了！</span>
+    <h2 id="ttr-rank" style="margin:6px 0 4px;font-size:26px;font-weight:900;color:var(--gold);">バズりランク A</h2>
+    <div id="ttr-stats" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0;"></div>
+    <button class="btn-primary" style="width:100%;" onclick="closeModal('modal-tt-result')">おつかれさま！最高！</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+// =========================================================================
+// 0. SAFE DOM HELPERS
+// =========================================================================
+function $(id) { return document.getElementById(id); }
+function setText(id, txt) { const el = $(id); if (el) el.textContent = txt; }
+function setHTML(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+function addClass(id, cls) { const el = $(id); if (el) el.classList.add(cls); }
+function removeClass(id, cls) { const el = $(id); if (el) el.classList.remove(cls); }
+function toggleClass(id, cls, force) { const el = $(id); if (el) el.classList.toggle(cls, force); }
+function openModal(id) { removeClass(id, 'hidden'); }
+function closeModal(id) { addClass(id, 'hidden'); }
+function showToast(msg) {
+  const t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => addClass('toast', 'hidden'), 2400);
+}
+function scrollToGroupSection() {
+  const el = $('sd-group-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// =========================================================================
+// 1. MASTER DATA: 最新10グループ・全67名
+// =========================================================================
+const SAVE_KEY = 'ebidan_producers_growth_v1';
+const DAYS = ['月', '火', '水', '木', '金', '土', '日'];
+const STAT_META = [
+  { label: 'ボーカル',   color: '#ff4fa3' },
+  { label: 'ダンス',     color: '#22d3ee' },
+  { label: 'トーク',     color: '#34d399' },
+  { label: 'ビジュアル', color: '#fbbf24' },
+  { label: 'カリスマ',   color: '#c084fc' },
+];
+
+const GROUPS = [
+  { id: 'bt',     name: '超特急',             color: '#2563eb' },
+  { id: 'milk',   name: 'M!LK',               color: '#ec4899' },
+  { id: 'sd',     name: 'SUPER★DRAGON',       color: '#dc2626' },
+  { id: 'ss',     name: 'Sakurashimeji',      color: '#16a34a' },
+  { id: 'ono',    name: "ONE N' ONLY",        color: '#ea580c' },
+  { id: 'gnjb',   name: '原因は自分にある。', color: '#7c3aed' },
+  { id: 'budd',   name: 'BUDDiiS',            color: '#0d9488' },
+  { id: 'icex',   name: 'ICEx',               color: '#0284c7' },
+  { id: 'lienel', name: 'Lienel',             color: '#d97706' },
+  { id: 'iiondo', name: 'iiONDO',             color: '#e11d48' },
+];
+const GROUP_MAP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+
+const MEMBERS = [
+  // 超特急 (9)
+  { id:'bt1', g:'bt', name:'カイ',     role:'ダンス/MC',         s:[62,86,85,84,88] },
+  { id:'bt2', g:'bt', name:'リョウガ', role:'ダンス/MC',         s:[58,78,96,76,82] },
+  { id:'bt3', g:'bt', name:'タクヤ',   role:'ビジュアル/ダンス', s:[60,84,74,92,90] },
+  { id:'bt4', g:'bt', name:'ユーキ',   role:'ダンス',            s:[58,97,76,86,94] },
+  { id:'bt5', g:'bt', name:'タカシ',   role:'ボーカル',          s:[96,68,78,94,86] },
+  { id:'bt6', g:'bt', name:'シューヤ', role:'ボーカル/MC',       s:[95,74,88,80,82] },
+  { id:'bt7', g:'bt', name:'マサヒロ', role:'ダンス',            s:[62,92,78,88,80] },
+  { id:'bt8', g:'bt', name:'アロハ',   role:'ダンス/ビジュアル', s:[64,95,76,88,86] },
+  { id:'bt9', g:'bt', name:'ハル',     role:'ダンス/ビジュアル', s:[66,88,82,95,84] },
+  // M!LK (5)
+  { id:'ml1', g:'milk', name:'佐野勇斗',   role:'ビジュアル/MC',   s:[72,76,90,94,92] },
+  { id:'ml2', g:'milk', name:'塩﨑太智',   role:'ダンス/MC',       s:[76,90,88,80,84] },
+  { id:'ml3', g:'milk', name:'曽野舜太',   role:'ビジュアル',      s:[70,82,84,90,82] },
+  { id:'ml4', g:'milk', name:'山中柔太朗', role:'ビジュアル/表現', s:[74,78,76,95,92] },
+  { id:'ml5', g:'milk', name:'吉田仁人',   role:'ボーカル/MC',     s:[90,84,92,80,86] },
+  // SUPER★DRAGON (9)
+  { id:'sd1', g:'sd', name:'志村玲於',   role:'ダンス/MC',         s:[64,93,82,78,80] },
+  { id:'sd2', g:'sd', name:'古川毅',     role:'ボーカル/ビジュアル', s:[90,80,80,90,92] },
+  { id:'sd3', g:'sd', name:'ジャン海渡', role:'ラップ/MC',         s:[84,80,92,78,86] },
+  { id:'sd4', g:'sd', name:'飯島颯',     role:'ダンス/ビジュアル', s:[66,88,76,88,82] },
+  { id:'sd5', g:'sd', name:'伊藤壮吾',   role:'ダンス/MC',         s:[64,78,88,78,76] },
+  { id:'sd6', g:'sd', name:'田中洸希',   role:'ラップ/MC',         s:[82,84,90,82,84] },
+  { id:'sd7', g:'sd', name:'池田彪馬',   role:'ボーカル',          s:[94,76,72,82,88] },
+  { id:'sd8', g:'sd', name:'松村和哉',   role:'ラップ/ダンス',     s:[80,84,78,80,88] },
+  { id:'sd9', g:'sd', name:'柴崎楽',     role:'ダンス/ビジュアル', s:[68,90,78,92,84] },
+  // Sakurashimeji (2)
+  { id:'ss1', g:'ss', name:'田中雅功', role:'ボーカル/MC', s:[92,62,84,84,88] },
+  { id:'ss2', g:'ss', name:'髙田彪我', role:'ボーカル',    s:[90,60,78,90,88] },
+  // ONE N' ONLY (5)
+  { id:'on1', g:'ono', name:'TETTA',  role:'ボーカル',        s:[96,76,84,90,86] },
+  { id:'on2', g:'ono', name:'REI',    role:'ボーカル/MC',     s:[92,74,86,84,84] },
+  { id:'on3', g:'ono', name:'EIKU',   role:'ダンス/ボーカル', s:[88,92,76,86,88] },
+  { id:'on4', g:'ono', name:'HAYATO', role:'ラップ/ダンス',   s:[82,95,90,82,92] },
+  { id:'on5', g:'ono', name:'NAOYA',  role:'ダンス/MC',       s:[74,90,88,88,84] },
+  // 原因は自分にある。 (7)
+  { id:'gn1', g:'gnjb', name:'大倉空人', role:'MC/ビジュアル',     s:[72,78,94,88,88] },
+  { id:'gn2', g:'gnjb', name:'小泉光咲', role:'ビジュアル/表現',   s:[76,78,74,88,90] },
+  { id:'gn3', g:'gnjb', name:'桜木雅哉', role:'ボーカル/ビジュアル', s:[84,78,78,92,82] },
+  { id:'gn4', g:'gnjb', name:'長野凌大', role:'ダンス/表現',       s:[74,92,78,84,94] },
+  { id:'gn5', g:'gnjb', name:'武藤潤',   role:'ボーカル',          s:[93,80,78,82,88] },
+  { id:'gn6', g:'gnjb', name:'杢代和人', role:'ビジュアル',        s:[76,78,82,96,90] },
+  { id:'gn7', g:'gnjb', name:'吉澤要人', role:'ダンス/MC',         s:[74,86,88,86,88] },
+  // BUDDiiS (8)
+  { id:'bd1', g:'budd', name:'FUMINORI', role:'ダンス/MC',         s:[70,90,96,86,84] },
+  { id:'bd2', g:'budd', name:'KEVIN',    role:'ボーカル',          s:[96,72,76,84,92] },
+  { id:'bd3', g:'budd', name:'MORRIE',   role:'ボーカル/ビジュアル', s:[92,78,80,90,86] },
+  { id:'bd4', g:'budd', name:'SEIYA',    role:'ラップ/ダンス',     s:[80,90,84,84,80] },
+  { id:'bd5', g:'budd', name:'SHOW',     role:'ダンス',            s:[72,92,82,82,84] },
+  { id:'bd6', g:'budd', name:'TAKUYA',   role:'ビジュアル/MC',     s:[74,82,86,90,82] },
+  { id:'bd7', g:'budd', name:'FUMIYA',   role:'ダンス/ラップ',     s:[76,96,80,86,88] },
+  { id:'bd8', g:'budd', name:'SHOOT',    role:'ボーカル/ビジュアル', s:[94,76,80,96,88] },
+  // ICEx (8)
+  { id:'ix1', g:'icex', name:'志賀李玖',   role:'ビジュアル/ダンス', s:[80,86,80,94,86] },
+  { id:'ix2', g:'icex', name:'中村旺太郎', role:'MC/ダンス',         s:[74,84,90,84,80] },
+  { id:'ix3', g:'icex', name:'阿久根温世', role:'ダンス/ビジュアル', s:[76,90,76,86,86] },
+  { id:'ix4', g:'icex', name:'千田波空斗', role:'ボーカル/MC',       s:[90,78,86,86,82] },
+  { id:'ix5', g:'icex', name:'筒井俊旭',   role:'ダンス',            s:[72,92,80,86,84] },
+  { id:'ix6', g:'icex', name:'山本龍人',   role:'ビジュアル',        s:[74,78,78,94,82] },
+  { id:'ix7', g:'icex', name:'竹野世梛',   role:'ボーカル/ビジュアル', s:[80,76,74,88,82] },
+  { id:'ix8', g:'icex', name:'八神遼介',   role:'ビジュアル',        s:[78,76,78,95,84] },
+  // Lienel (6)
+  { id:'ln1', g:'lienel', name:'芳賀柊斗', role:'ボーカル/MC',     s:[86,82,88,84,84] },
+  { id:'ln2', g:'lienel', name:'近藤駿太', role:'ビジュアル/表現', s:[76,82,76,86,92] },
+  { id:'ln3', g:'lienel', name:'高岡ミロ', role:'ダンス/ビジュアル', s:[76,90,82,92,86] },
+  { id:'ln4', g:'lienel', name:'森田璃空', role:'ダンス/表現',     s:[72,90,78,86,90] },
+  { id:'ln5', g:'lienel', name:'武田創世', role:'ボーカル',        s:[94,76,80,82,86] },
+  { id:'ln6', g:'lienel', name:'高桑真之', role:'ダンス/ビジュアル', s:[74,86,84,88,82] },
+  // iiONDO (8)
+  { id:'io1', g:'iiondo', name:'三村航輝', role:'MC/バランス',       s:[80,82,88,84,82] },
+  { id:'io2', g:'iiondo', name:'畑駿平',   role:'ダンス/ビジュアル', s:[72,92,74,86,86] },
+  { id:'io3', g:'iiondo', name:'守本勝倶', role:'ボーカル',          s:[92,74,78,82,86] },
+  { id:'io4', g:'iiondo', name:'髙橋夢人', role:'ビジュアル/癒やし', s:[76,74,82,92,82] },
+  { id:'io5', g:'iiondo', name:'宮本琉成', role:'MC/ビジュアル',     s:[74,80,90,88,82] },
+  { id:'io6', g:'iiondo', name:'大野遥斗', role:'表現/クリエイト',   s:[78,78,76,84,92] },
+  { id:'io7', g:'iiondo', name:'堀蒼寿',   role:'ダンス',            s:[70,94,82,84,82] },
+  { id:'io8', g:'iiondo', name:'三戸琳仁', role:'ビジュアル/ボーカル', s:[80,76,78,95,84] },
+];
+const MEMBER_MAP = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
+
+// 成り上がり5ステージ定義（Lvとファン数に応じて解放）
+const STAGES = [
+  {
+    rank: 1, minLv: 1, minFans: 0, weeklyCount: 2,
+    name: '地下スタジオ＆モール期', shortName: 'モール期',
+    desc: '最初は週2件のみ！地道な自主練とモールリリイベでファンを集めよう！',
+    jobs: [
+      { id:'studio_prac', ico:'🕺', name:'自主練（スタジオ合同練習）', kind:'dance',  exp:55, fans:45,  hpCost:14, st:[3,3,1,0,1], desc:'まずは基礎固め！タイミング押しダンス練習で全員成長！' },
+      { id:'mall_live',   ico:'🏬', name:'ショッピングモール・リリイベ', kind:'live',   exp:70, fans:140, hpCost:18, st:[2,2,1,2,2], desc:'買い物客の足も止めるモールステージ！（星キャッチ音ゲー）' },
+      { id:'tiktok_live', ico:'📱', name:'公式TikTok配信（新人LIVE）', kind:'tiktok', exp:65, fans:160, hpCost:14, st:[1,1,4,2,3], desc:'神対応＆ピンチ対処で同接＆バズりを伸ばそう！（全4問）' },
+    ],
+  },
+  {
+    rank: 2, minLv: 3, minFans: 400, weeklyCount: 3,
+    name: 'ライブハウス期', shortName: 'ライブハウス期',
+    desc: '週3件に拡大！ライブハウス公演＆ローカル取材が解放された！',
+    jobs: [
+      { id:'livehouse',   ico:'🎸', name:'ライブハウス公演',       kind:'live',      exp:90, fans:280, hpCost:20, st:[3,3,1,2,3], desc:'熱気あふれる満員フロア！（星キャッチ音ゲー）' },
+      { id:'rehearsal',   ico:'🎶', name:'リハーサル（全体リハ）', kind:'auto',      exp:72, fans:120, hpCost:16, st:[3,4,1,0,2], desc:'本番に向けた全体リハでシンクロ率大幅UP！' },
+      { id:'local_iv',    ico:'🎤', name:'ローカル取材',           kind:'interview', exp:78, fans:240, hpCost:14, st:[0,0,5,1,2], desc:'地元メディアの取材！（8秒×4問インタビュー）' },
+    ],
+  },
+  {
+    rank: 3, minLv: 5, minFans: 1200, weeklyCount: 4,
+    name: 'ホール＆テレビ期', shortName: 'ホール期',
+    desc: '週4件に拡大！ホールツアー・音楽番組・MV撮影・雑誌取材が解放！',
+    jobs: [
+      { id:'hall_tour',   ico:'🏟️', name:'ホールツアー',               kind:'live',      exp:115, fans:480, hpCost:22, st:[4,4,1,2,3], desc:'全国ホールでの単独公演！（星キャッチ音ゲー）' },
+      { id:'music_tv',    ico:'📺', name:'音楽番組・収録',             kind:'auto',      exp:95,  fans:420, hpCost:16, st:[2,2,2,3,3], desc:'地上波の歌番組で一気にお茶の間の話題に！' },
+      { id:'mv_shoot',    ico:'🎬', name:'MV撮影',                     kind:'auto',      exp:92,  fans:390, hpCost:18, st:[1,3,0,4,4], desc:'新曲の本格MV撮影！ビジュアル＆カリスマ急上昇！' },
+      { id:'mag_iv',      ico:'📰', name:'雑誌取材・インタビュー',     kind:'interview', exp:88,  fans:360, hpCost:14, st:[0,0,5,3,2], desc:'人気雑誌のロング取材！（8秒×4問インタビュー）' },
+    ],
+  },
+  {
+    rank: 4, minLv: 7, minFans: 3000, weeklyCount: 4,
+    name: 'アリーナ期', shortName: 'アリーナ期',
+    desc: '夢のアリーナ到達！大型音楽特番や全国ファンミーティングが開催可能に！',
+    jobs: [
+      { id:'arena_live',  ico:'🔥', name:'アリーナライブ',             kind:'live',      exp:145, fans:900, hpCost:24,  st:[4,4,2,3,4], desc:'1万人規模の熱狂アリーナ！（星キャッチ音ゲー）' },
+      { id:'big_tv',      ico:'🌟', name:'大型音楽特番',               kind:'auto',      exp:120, fans:780, hpCost:18,  st:[3,3,2,4,4], desc:'ゴールデン特番で圧倒的パフォーマンス！' },
+      { id:'cover_shoot', ico:'📸', name:'表紙撮影',                   kind:'auto',      exp:110, fans:650, hpCost:14,  st:[0,0,2,5,4], desc:'全国発売の人気誌で堂々の表紙を飾る！' },
+      { id:'fanmeet',     ico:'🤝', name:'全国ファンミーティング',     kind:'auto',      exp:105, fans:720, hpCost:-24, st:[2,1,4,2,4], desc:'体力+24回復＆全国のファンと熱い絆を深める！' },
+    ],
+  },
+  {
+    rank: 5, minLv: 9, minFans: 6000, weeklyCount: 4,
+    name: 'ドーム＆世界進出期', shortName: 'ドーム期',
+    desc: '頂点ステージ解放！ドームライブ・冠TV番組・スタジアムフェス・世界配信！',
+    jobs: [
+      { id:'dome_live',   ico:'👑', name:'ドームライブ',       kind:'live', exp:185, fans:1800, hpCost:24, st:[5,5,2,4,5], desc:'5万人満員の夢のドーム！（星キャッチ音ゲー）' },
+      { id:'crown_tv',    ico:'📡', name:'冠TV番組',           kind:'auto', exp:150, fans:1400, hpCost:16, st:[2,2,5,3,5], desc:'グループ初の冠バラエティで社会現象に！' },
+      { id:'stadium_fes', ico:'🎆', name:'スタジアムフェス',   kind:'live', exp:175, fans:1650, hpCost:22, st:[5,5,2,3,5], desc:'屋外スタジアムの大トリステージ！（音ゲー）' },
+      { id:'world_live',  ico:'🌍', name:'世界配信ライブ',     kind:'live', exp:170, fans:1600, hpCost:20, st:[4,4,3,4,5], desc:'世界中のファンが同時熱狂！（音ゲー）' },
+    ],
+  },
+];
+
+// メンバー個別アクション（Lv1は自主練・個人TikTok・休養、Lv2〜5でソロ仕事が段階的に解放！）
+const SOLO_ACTIONS = [
+  // Lv 1: 自主練・個人TikTok・休養（常に利用可能）
+  { id:'prac_vocal', ico:'🎵', name:'自主練（ボイトレ）',       type:'practice', minLv:1, hpCost:12,  exp:36, fans:12,  st:[4,0,0,0,1], line:'「声の通りが良くなった気がする！」' },
+  { id:'prac_dance', ico:'💃', name:'自主練（ダンス）',         type:'practice', minLv:1, hpCost:12,  exp:36, fans:12,  st:[0,4,0,0,1], line:'「鏡の前で振り付けを徹底的に磨いた！」' },
+  { id:'prac_talk',  ico:'🗣️', name:'自主練（表現力・トーク）', type:'practice', minLv:1, hpCost:11,  exp:34, fans:12,  st:[0,0,4,1,1], line:'「カメラの向こうを意識して練習したよ！」' },
+  { id:'tt_solo',    ico:'📱', name:'個人TikTok LIVE配信',      type:'tiktok',   minLv:1, hpCost:10,  exp:42, fans:75,  st:[0,0,3,2,3], line:'「個人配信にたくさんコメントが来て嬉しかった！」' },
+  { id:'prac_rest',  ico:'☕', name:'体力回復（ストレッチ・休養）', type:'rest', minLv:1, hpCost:-45, exp:12, fans:5,   st:[0,0,0,0,1], line:'「体をほぐしてパワー満タン！明日も頑張る！」' },
+  // Lv 2: 解放
+  { id:'sns_video',  ico:'📹', name:'SNS動画企画',              type:'solo', minLv:2, hpCost:12, exp:42, fans:95,  st:[0,1,3,2,2], line:'「投稿した動画にたくさんコメントが来た！」' },
+  { id:'street_snap',ico:'📷', name:'ストリートスナップ撮影',   type:'solo', minLv:2, hpCost:11, exp:40, fans:85,  st:[0,0,0,4,2], line:'「街角でカッコいい写真を撮ってもらったよ！」' },
+  // Lv 3: 解放
+  { id:'local_radio',ico:'📻', name:'ローカルラジオ出演',       type:'solo', minLv:3, hpCost:13, exp:48, fans:140, st:[1,0,4,0,2], line:'「お便りを読んでトーク力が鍛えられた！」' },
+  { id:'web_iv',     ico:'💻', name:'Webミニインタビュー',      type:'solo', minLv:3, hpCost:12, exp:46, fans:130, st:[0,0,4,1,2], line:'「自分の言葉でグループの魅力を伝えられた！」' },
+  // Lv 4: 解放
+  { id:'mag_model',  ico:'📸', name:'雑誌モデル',               type:'solo', minLv:4, hpCost:14, exp:56, fans:230, st:[0,0,1,5,3], line:'「スタジオで『表現力すごい！』って絶賛された！」' },
+  { id:'variety',    ico:'📺', name:'バラエティゲスト',         type:'solo', minLv:4, hpCost:15, exp:58, fans:250, st:[0,1,5,1,3], line:'「スタジオ中が大爆笑！しっかり爪痕を残した！」' },
+  // Lv 5: 解放
+  { id:'drama',      ico:'🎬', name:'ドラマ出演',               type:'solo', minLv:5, hpCost:17, exp:72, fans:380, st:[0,0,2,3,5], line:'「監督さんに『また一緒にやりたい』と言われた！」' },
+  { id:'crown_radio',ico:'🎙️', name:'ラジオ冠番組',             type:'solo', minLv:5, hpCost:14, exp:66, fans:320, st:[2,0,5,0,4], line:'「自分の冠ラジオを持てるなんて夢みたいだ！」' },
+  { id:'photobook',  ico:'📕', name:'ソロ写真集',               type:'solo', minLv:5, hpCost:16, exp:70, fans:400, st:[0,0,1,5,5], line:'「重版決定の連絡が来た！応援ありがとう！」' },
+];
+const SOLO_MAP = Object.fromEntries(SOLO_ACTIONS.map(a => [a.id, a]));
+
+const TROPHIES = [
+  { id:'mall1',    ico:'🏬', name:'モールデビュー',   desc:'モールリリイベを完了する',         chk: s => s.mallCount >= 1 },
+  { id:'stamp3',   ico:'💮', name:'スタンプ収集家',   desc:'日付スタンプを3回押す',           chk: s => s.totalStamps >= 3 },
+  { id:'solo1',    ico:'📱', name:'初ソロ仕事達成',   desc:'解放されたソロ仕事を初めて実行',   chk: s => s.soloJobCount >= 1 },
+  { id:'stage2',   ico:'🎸', name:'ライブハウス昇格', desc:'ステージ2に到達する',             chk: s => s.stageRank >= 2 },
+  { id:'iv1',      ico:'🎤', name:'取材デビュー',     desc:'インタビューを完了する',           chk: s => s.ivCount >= 1 },
+  { id:'stage3',   ico:'🏟️', name:'ホール到達',       desc:'ステージ3に到達する',             chk: s => s.stageRank >= 3 },
+  { id:'stage4',   ico:'🔥', name:'初アリーナ到達',   desc:'ステージ4（アリーナ期）に到達',   chk: s => s.stageRank >= 4 },
+  { id:'stage5',   ico:'👑', name:'ドーム到達',       desc:'ステージ5（ドーム期）に到達',     chk: s => s.stageRank >= 5 },
+  { id:'fans1k',   ico:'✨', name:'ファン1,000人',    desc:'総ファン数1,000人突破',           chk: s => s.fans >= 1000 },
+  { id:'wk2',      ico:'📅', name:'第2週突入',        desc:'1週間を完走する',                 chk: s => s.week >= 2 },
+];
+
+const INTERVIEW_POOL = [
+  { q:'記者「話題の『{G}』さん！グループの一番の強みを一言で表すなら？」',
+    best:'「全員の個性と、ステージで爆発する絆の熱量です！」', safe:'「みんな仲が良く楽しくやってます。」', bad:'「特に強みはないです。」',
+    repB:'「おおっ、見出しが決まりました！」', repS:'「微笑ましいですね。」', repW:'「使いづらいです…」' },
+  { q:'記者「センターの{C}さん、本番前のルーティンは？」',
+    best:'「全員で円陣を組んで、ファンの顔を浮かべて深呼吸します！」', safe:'「ストレッチをして水を飲みます。」', bad:'「寝てます。」',
+    repB:'「ファン想いの素敵なルーティン！」', repS:'「堅実ですね。」', repW:'「本当に起きれます…？」' },
+  { q:'記者「リーダーの{L}さんは、仲間が落ち込んだ時どう声をかけますか？」',
+    best:'「まずは黙って話を聞いて、『お前の代わりはいない』と伝えます！」', safe:'「ご飯に誘って気分転換させます。」', bad:'「気合いで何とかしろと帰ります。」',
+    repB:'「リーダーの包容力に感動！」', repS:'「良い距離感ですね。」', repW:'「厳しすぎでは…」' },
+  { q:'記者「今後の『{G}』の大きな目標を教えてください！」',
+    best:'「まずは目の前のステージを満員にして、いつかドームに立ちたいです！」', safe:'「次のイベントを成功させたいです。」', bad:'「特にないです。」',
+    repB:'「力強い宣言！応援したいです！」', repS:'「着実ですね。」', repW:'「もう少し野心を…」' },
+];
+
+// =========================================================================
+// 2. WEB AUDIO API SFX
+// =========================================================================
+let audioCtx = null, soundEnabled = true;
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+function playTone(freq, dur = 0.09, type = 'sine', vol = 0.14, delay = 0) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  try {
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur);
+  } catch (e) {}
+}
+const SFX = {
+  click()   { playTone(580, 0.055, 'triangle', 0.1); },
+  stamp()   {
+    const ctx = ensureAudio(); if (!ctx) return;
+    try {
+      const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(240, now); osc.frequency.exponentialRampToValueAtTime(92, now + 0.11);
+      g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.15);
+      playTone(540, 0.07, 'triangle', 0.1, 0.06);
+    } catch (e) {}
+  },
+  star(c)   { playTone(660 + Math.min(c, 20) * 28, 0.1, 'sine', 0.13); },
+  great()   { playTone(560, 0.08, 'sine', 0.1); },
+  miss()    { playTone(180, 0.14, 'sawtooth', 0.07); },
+  correct() { playTone(523,0.08,'triangle',0.14,0); playTone(659,0.09,'triangle',0.14,0.07); playTone(784,0.16,'triangle',0.16,0.14); },
+  wrong()   { playTone(260,0.12,'sawtooth',0.08,0); playTone(190,0.2,'sawtooth',0.08,0.08); },
+  tick()    { playTone(880, 0.04, 'square', 0.04); },
+  fanfare() { [523,659,784,1046].forEach((f,i)=>playTone(f,0.22,'triangle',0.14,i*0.09)); },
+};
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  toggleClass('btn-sound', 'on', soundEnabled);
+  setText('sound-icon', soundEnabled ? '🔊' : '🔇');
+  setText('sound-label', soundEnabled ? 'SE ON' : 'SE OFF');
+  if (soundEnabled) SFX.click();
+}
+
+// =========================================================================
+// 3. STATE, STAGE CALCULATION & WEEKLY SCHEDULE
+// =========================================================================
+function createDefaultState() {
+  return {
+    active: false,
+    groupName: '',
+    memberIds: [],
+    leaderId: null,
+    centerId: null,
+    level: 1,
+    exp: 0,
+    fans: 50,
+    hp: 100,
+    stageRank: 1,
+    week: 1,
+    dayIdx: 0,
+    stamps: [false, false, false, false, false, false, false],
+    totalStamps: 0,
+    bonusStats: [0, 0, 0, 0, 0],
+    songs: [],
+    logs: [],
+    diaries: [],
+    todayDoneG: [],
+    todayDoneS: [],
+    trophies: [],
+    mallCount: 0,
+    ivCount: 0,
+    soloJobCount: 0,
+    mData: {},
+    groupEvents: [],
+    soloDoneMap: {}, // { memberId: { "w_d": actionName } }
+  };
+}
+
+let state = createDefaultState();
+let builder = { filter: 'all', selected: [], leader: null, center: null, editing: false };
+let selectedSchedMemberId = null;
+let pendingAdvanceMode = 'day';
+let currentRecSub = 'diary';
+
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const p = JSON.parse(raw);
+    if (!p || !p.active || !Array.isArray(p.memberIds)) return false;
+    const validIds = p.memberIds.filter(id => !!MEMBER_MAP[id]);
+    if (validIds.length < 2) return false;
+
+    const base = createDefaultState();
+    state = { ...base, ...p, memberIds: validIds };
+    if (!Array.isArray(state.stamps) || state.stamps.length !== 7) state.stamps = base.stamps;
+    if (!Array.isArray(state.bonusStats) || state.bonusStats.length !== 5) state.bonusStats = base.bonusStats;
+    if (!Array.isArray(state.songs)) state.songs = [];
+    if (!Array.isArray(state.logs)) state.logs = [];
+    if (!Array.isArray(state.diaries)) state.diaries = [];
+    if (!Array.isArray(state.todayDoneG)) state.todayDoneG = [];
+    if (!Array.isArray(state.todayDoneS)) state.todayDoneS = [];
+    if (!Array.isArray(state.trophies)) state.trophies = [];
+    if (!Array.isArray(state.groupEvents)) state.groupEvents = [];
+    if (!state.mData || typeof state.mData !== 'object') state.mData = {};
+    if (!state.soloDoneMap || typeof state.soloDoneMap !== 'object') state.soloDoneMap = {};
+    if (!MEMBER_MAP[state.leaderId]) state.leaderId = validIds[0];
+    if (!MEMBER_MAP[state.centerId]) state.centerId = validIds[0];
+    if (typeof state.stageRank !== 'number' || state.stageRank < 1) state.stageRank = 1;
+    return true;
+  } catch (e) {
+    state = createDefaultState();
+    return false;
+  }
+}
+
+function getStageObj(rank = state.stageRank) {
+  return STAGES.find(s => s.rank === rank) || STAGES[0];
+}
+function getNextStageObj() {
+  return STAGES.find(s => s.rank === state.stageRank + 1) || null;
+}
+function expNeed(lv) { return Math.round(70 + (lv - 1) * 40); }
+function mExpNeed(lv) { return Math.round(45 + (lv - 1) * 28); }
+function getChemistry(ids) {
+  const gs = new Set(ids.map(id => MEMBER_MAP[id]?.g).filter(Boolean));
+  if (gs.size >= 4) return { label: 'オールスター融合', bonus: 12 };
+  if (gs.size >= 2) return { label: 'クロスオーバー絆', bonus: 7 };
+  return { label: '純血チームワーク', bonus: 10 };
+}
+function getStats() {
+  const list = state.memberIds.map(id => MEMBER_MAP[id]).filter(Boolean);
+  if (!list.length) return [0, 0, 0, 0, 0];
+  return [0, 1, 2, 3, 4].map(i =>
+    Math.round(list.reduce((a, m) => a + m.s[i], 0) / list.length) + (state.bonusStats[i] || 0)
+  );
+}
+function ensureMemberData(id) {
+  const m = MEMBER_MAP[id]; if (!m) return;
+  if (!state.mData[id]) {
+    state.mData[id] = { lv: 1, exp: 0, hp: 100, stats: [...m.s], fans: 10 };
+  }
+}
+function addLog(text) {
+  state.logs.unshift({ label: `W${state.week} ${DAYS[state.dayIdx]}`, text });
+  if (state.logs.length > 60) state.logs.pop();
+}
+function checkTrophies() {
+  for (const t of TROPHIES) {
+    if (!state.trophies.includes(t.id) && t.chk(state)) {
+      state.trophies.push(t.id);
+      addLog(`🏆 実績解除：「${t.name}」`);
+      showToast(`🏆 実績解除：${t.name}`);
+    }
+  }
+}
+
+function checkStageRankUp() {
+  let upgraded = null;
+  while (state.stageRank < STAGES.length) {
+    const next = STAGES.find(s => s.rank === state.stageRank + 1);
+    if (next && state.level >= next.minLv && state.fans >= next.minFans) {
+      state.stageRank = next.rank;
+      upgraded = next;
+    } else break;
+  }
+  if (upgraded) {
+    addLog(`🎊 ステージ昇格！「ステージ${upgraded.rank}：${upgraded.name}」解放！`);
+    setText('su-title', `ステージ${upgraded.rank}「${upgraded.name}」解放！`);
+    setText('su-desc', upgraded.desc);
+    setHTML('su-jobs', upgraded.jobs.map(j =>
+      `<div class="log-item"><strong style="font-size:13px;">${j.ico} ${j.name}</strong><span class="badge b-cyan">NEW!</span></div>`
+    ).join(''));
+    SFX.fanfare();
+    fireConfetti();
+    openModal('modal-stage-up');
+  }
+}
+
+function generateWeeklySchedule() {
+  state.stamps = [false, false, false, false, false, false, false];
+  const st = getStageObj();
+  let picks = [];
+  if (st.rank === 1) {
+    picks = [st.jobs[0], st.jobs[1], st.jobs[2]];
+  } else {
+    const pool = [...st.jobs].sort(() => Math.random() - 0.5);
+    for (let i = 0; i < st.weeklyCount; i++) {
+      picks.push(pool[i % pool.length]);
+    }
+  }
+  const slotsMap = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5] };
+  const slots = slotsMap[picks.length] || [1, 3, 5];
+  state.groupEvents = picks.map((tpl, i) => ({
+    ...tpl,
+    dayIdx: slots[i] ?? i,
+    uid: `g_${state.week}_${i}_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+    done: false,
+  })).sort((a, b) => a.dayIdx - b.dayIdx);
+}
+
+function updateHeaderAndDateLabels() {
+  const st = getStageObj();
+  setText('hc-stage', `ステージ${st.rank}：${st.shortName}`);
+  setText('hc-date', `第${state.week}週・${DAYS[state.dayIdx]}曜日`);
+  setText('dash-date-label', `第${state.week}週・${DAYS[state.dayIdx]}曜日`);
+  setText('sched-date-badge', `第${state.week}週・${DAYS[state.dayIdx]}曜日`);
+  const isSun = state.dayIdx === 6;
+  setText('next-day-title', isSun ? '次の週へ進む' : `次の日へ（${DAYS[state.dayIdx + 1]}曜）`);
+  setText('next-day-sub', isSun ? '未完了チェック＆日記のあと新しい週へ！' : '未完了チェック＆振り返り日記のあと日付スタンプ！');
+  setText('sched-next-day-btn', isSun ? '次の週へ →' : '次の日へ →');
+}
+
+function grantGroupExp(gainExp, gainFans, statAdd) {
+  const chemBonus = 1 + getChemistry(state.memberIds).bonus / 100;
+  state.exp += Math.round(gainExp * chemBonus);
+  state.fans += Math.round(gainFans * chemBonus);
+  for (let i = 0; i < 5; i++) state.bonusStats[i] = (state.bonusStats[i] || 0) + (statAdd[i] || 0);
+  while (state.exp >= expNeed(state.level)) {
+    state.exp -= expNeed(state.level);
+    state.level += 1;
+    state.hp = 100;
+  }
+  checkStageRankUp();
+  checkTrophies();
+  save();
+}
+
+function getTodaySoloKey() { return `${state.week}_${state.dayIdx}`; }
+function getMemberTodaySoloDone(id) {
+  return state.soloDoneMap[id]?.[getTodaySoloKey()] || null;
+}
+
+// =========================================================================
+// 4. BUILDER (WITH FIXED BOTTOM "このグループにする！" BAR)
+// =========================================================================
+function openBuilder(editing) {
+  builder.editing = editing;
+  if (editing) {
+    builder.selected = [...state.memberIds];
+    builder.leader = state.leaderId;
+    builder.center = state.centerId;
+    const inp = $('input-group-name'); if (inp) inp.value = state.groupName;
+    removeClass('btn-cancel-edit', 'hidden');
+  } else {
+    addClass('btn-cancel-edit', 'hidden');
+  }
+  document.body.classList.add('in-builder');
+  ['tab-home', 'tab-schedule', 'tab-members', 'tab-records', 'nav-tabs', 'header-meta', 'btn-reedit'].forEach(id => addClass(id, 'hidden'));
+  removeClass('view-builder', 'hidden');
+  removeClass('builder-footer', 'hidden');
+  renderBuilderTabs();
+  renderMemberGrid();
+  renderBuilderFooter();
+}
+function renderBuilderTabs() {
+  let h = `<button class="tab-chip ${builder.filter === 'all' ? 'active' : ''}" style="${builder.filter === 'all' ? 'background:var(--pink)' : ''}" onclick="builder.filter='all';SFX.click();renderBuilderTabs();renderMemberGrid()">すべて (67)</button>`;
+  h += GROUPS.map(g =>
+    `<button class="tab-chip ${builder.filter === g.id ? 'active' : ''}" style="${builder.filter === g.id ? `background:${g.color}` : ''}" onclick="builder.filter='${g.id}';SFX.click();renderBuilderTabs();renderMemberGrid()">${g.name}</button>`
+  ).join('');
+  setHTML('builder-tabs', h);
+}
+function renderMemberGrid() {
+  const q = (($('search-input')?.value) || '').trim().toLowerCase();
+  const list = MEMBERS.filter(m =>
+    (builder.filter === 'all' || m.g === builder.filter) &&
+    (!q || m.name.toLowerCase().includes(q) || GROUP_MAP[m.g].name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q))
+  );
+  setHTML('member-grid', list.map(m => {
+    const g = GROUP_MAP[m.g], sel = builder.selected.includes(m.id);
+    const isL = builder.leader === m.id, isC = builder.center === m.id;
+    return `<button class="member-card ${sel ? 'selected' : ''}" onclick="toggleMember('${m.id}')">
+      <span class="g-tag" style="background:${g.color}">${g.name}</span>
+      <div style="font-size:13.5px;font-weight:900;margin-top:3px;">${m.name}</div>
+      <div style="font-size:10px;color:var(--text-dim);">${m.role}</div>
+      ${sel ? `<div class="role-tags" onclick="event.stopPropagation()">
+        <span class="mini-role-btn ${isL ? 'leader' : ''}" onclick="builder.leader='${m.id}';SFX.click();renderMemberGrid();renderBuilderFooter()">👑L</span>
+        <span class="mini-role-btn ${isC ? 'center' : ''}" onclick="builder.center='${m.id}';SFX.click();renderMemberGrid();renderBuilderFooter()">⭐C</span>
+      </div>` : ''}
+    </button>`;
+  }).join(''));
+}
+function toggleMember(id) {
+  SFX.click();
+  const i = builder.selected.indexOf(id);
+  if (i >= 0) {
+    builder.selected.splice(i, 1);
+    if (builder.leader === id) builder.leader = builder.selected[0] || null;
+    if (builder.center === id) builder.center = builder.selected[0] || null;
+  } else {
+    if (builder.selected.length >= 9) { showToast('最大9名まで選択できます'); return; }
+    builder.selected.push(id);
+    if (!builder.leader) builder.leader = id;
+    if (!builder.center) builder.center = id;
+  }
+  renderMemberGrid();
+  renderBuilderFooter();
+}
+function clearSelection() {
+  SFX.click();
+  builder.selected = []; builder.leader = null; builder.center = null;
+  renderMemberGrid(); renderBuilderFooter();
+}
+function randomGroup() {
+  SFX.click();
+  const sh = [...MEMBERS].sort(() => Math.random() - 0.5).slice(0, 4 + Math.floor(Math.random() * 2));
+  builder.selected = sh.map(m => m.id);
+  builder.leader = sh[0].id;
+  builder.center = sh[1].id;
+  const inp = $('input-group-name');
+  if (inp && !inp.value) inp.value = 'STARLIGHT EBiDAN';
+  renderMemberGrid(); renderBuilderFooter();
+}
+function renderBuilderFooter() {
+  const n = builder.selected.length;
+  setText('bf-count', `${n} / 9名`);
+  const lName = MEMBER_MAP[builder.leader]?.name || '未定';
+  const cName = MEMBER_MAP[builder.center]?.name || '未定';
+  setText('bf-roles', `👑 リーダー：${lName} ｜ ⭐ センター：${cName}`);
+  const btn = $('btn-confirm-group');
+  if (!btn) return;
+  if (n < 2) {
+    btn.disabled = true;
+    btn.textContent = `あと${2 - n}人選んでください`;
+  } else {
+    btn.disabled = false;
+    btn.textContent = 'このグループにする！';
+  }
+}
+function confirmGroup() {
+  if (builder.selected.length < 2) return;
+  SFX.fanfare();
+  const inp = $('input-group-name');
+  state.groupName = (inp?.value || '').trim() || 'EBiDAN ドリームズ';
+  state.memberIds = [...builder.selected];
+  state.leaderId = builder.leader || state.memberIds[0];
+  state.centerId = builder.center || state.memberIds[0];
+  state.memberIds.forEach(ensureMemberData);
+
+  if (!builder.editing) {
+    state.active = true;
+    state.level = 1; state.exp = 0; state.fans = 50; state.hp = 100; state.stageRank = 1;
+    state.week = 1; state.dayIdx = 0; state.totalStamps = 0;
+    state.bonusStats = [0, 0, 0, 0, 0];
+    state.songs = []; state.diaries = []; state.todayDoneG = []; state.todayDoneS = [];
+    state.trophies = []; state.mallCount = 0; state.ivCount = 0; state.soloJobCount = 0;
+    state.soloDoneMap = {};
+    state.logs = [{ label: 'W1 月', text: `「${state.groupName}」が${state.memberIds.length}名で結成！地下スタジオ＆モール期スタート！` }];
+    generateWeeklySchedule();
+    fireConfetti();
+    save();
+    switchTab('home');
+    openStampModal();
+  } else {
+    generateWeeklySchedule();
+    save();
+    switchTab('home');
+  }
+}
+
+// =========================================================================
+// 5. NAVIGATION, UNFINISHED CHECK, DIARY & DATE STAMP
+// =========================================================================
+function onBrandClick() {
+  SFX.click();
+  if (state.active) switchTab('home');
+  else openBuilder(false);
+}
+function switchTab(tab) {
+  SFX.click();
+  document.body.classList.remove('in-builder');
+  document.body.classList.remove('in-sched-detail');
+  addClass('view-builder', 'hidden');
+  addClass('builder-footer', 'hidden');
+  addClass('sched-sticky-bar', 'hidden');
+  ['home', 'schedule', 'members', 'records'].forEach(t => toggleClass(`tab-${t}`, 'hidden', t !== tab));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['nav-tabs', 'header-meta', 'btn-reedit'].forEach(id => removeClass(id, 'hidden'));
+  updateHeaderAndDateLabels();
+  if (tab === 'home') renderHome();
+  else if (tab === 'schedule') { backToSchedMembers(); renderScheduleView(); }
+  else if (tab === 'members') renderMembersTab();
+  else if (tab === 'records') renderRecordsTab();
+}
+function switchRecSub(sub) {
+  SFX.click();
+  currentRecSub = sub;
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  ['diary', 'logs', 'songs', 'trophies'].forEach(s => toggleClass(`rec-pane-${s}`, 'hidden', s !== sub));
+}
+
+function renderWeekBar(id) {
+  setHTML(id, DAYS.map((d, idx) => {
+    const isToday = idx === state.dayIdx;
+    const stamped = !!state.stamps[idx];
+    const hasG = state.groupEvents.some(e => e.dayIdx === idx && !e.done);
+    return `<div class="wday ${isToday ? 'today' : ''} ${stamped ? 'stamped' : ''}">
+      <div class="wd-lbl">${d}</div>
+      <div class="wd-icons">${hasG ? '🎤' : '・'}</div>
+    </div>`;
+  }).join(''));
+}
+
+function openStampModal() {
+  setText('stamp-title', `第${state.week}週・${DAYS[state.dayIdx]}曜日`);
+  setText('sb-week', `WEEK ${state.week}`);
+  removeClass('btn-do-stamp', 'hidden');
+  addClass('btn-after-stamp', 'hidden');
+  renderStampGrid(-1);
+  openModal('modal-stamp');
+}
+function renderStampGrid(animIdx) {
+  setHTML('stamp-grid', DAYS.map((d, i) => {
+    const t = i === state.dayIdx && !state.stamps[i];
+    const s = !!state.stamps[i];
+    return `<div class="stamp-cell ${t ? 'target' : ''}">
+      <div>${d}</div>
+      ${s ? `<div class="stamp-mark ${animIdx === i ? 'pop' : ''}"><span>済</span><span style="font-size:7px;">W${state.week}</span></div>` : `<div style="height:34px;"></div>`}
+      ${animIdx === i ? `<div class="ink-ripple"></div>` : ''}
+    </div>`;
+  }).join(''));
+}
+function pressDateStamp() {
+  if (state.stamps[state.dayIdx]) return;
+  SFX.stamp();
+  state.stamps[state.dayIdx] = true;
+  state.totalStamps = (state.totalStamps || 0) + 1;
+  grantGroupExp(8, 10, [0, 0, 0, 0, 0]);
+  addLog(`💮 ${DAYS[state.dayIdx]}曜日の日付スタンプを押印！`);
+  renderStampGrid(state.dayIdx);
+  addClass('btn-do-stamp', 'hidden');
+  removeClass('btn-after-stamp', 'hidden');
+  renderWeekBar('week-bar-home');
+  renderWeekBar('week-bar-sched');
+}
+function closeStampAndStartDay() {
+  SFX.click();
+  closeModal('modal-stamp');
+  renderHome();
+  const st = $('tab-schedule');
+  if (st && !st.classList.contains('hidden')) renderScheduleView();
+}
+
+function getUnfinishedInfo() {
+  const groupUnfin = state.groupEvents.filter(e => !e.done);
+  const memberUnfin = [];
+  state.memberIds.forEach(id => {
+    if (!getMemberTodaySoloDone(id)) {
+      const m = MEMBER_MAP[id];
+      if (m) memberUnfin.push(m);
+    }
+  });
+  return { groupUnfin, memberUnfin };
+}
+function requestAdvanceDay() {
+  SFX.click();
+  pendingAdvanceMode = (state.dayIdx >= 6) ? 'week' : 'day';
+  checkUnfinishedBeforeAdvance();
+}
+function requestAdvanceWeek() {
+  SFX.click();
+  pendingAdvanceMode = 'week';
+  checkUnfinishedBeforeAdvance();
+}
+function checkUnfinishedBeforeAdvance() {
+  const { groupUnfin, memberUnfin } = getUnfinishedInfo();
+  if (groupUnfin.length === 0 && memberUnfin.length === 0) {
+    openDailyDiaryModal();
+    return;
+  }
+  setText('unfin-sub', `今週のグループ仕事残り：${groupUnfin.length}件 ／ 本日の自主練・ソロ未実行：${memberUnfin.length}名`);
+  const items = [];
+  groupUnfin.forEach(ev => {
+    items.push(`<div class="unfin-item"><span><strong>${ev.ico} ${ev.name}</strong> <span class="badge b-cyan">${DAYS[ev.dayIdx]}曜</span></span><span class="badge b-pink">グループ未完了</span></div>`);
+  });
+  memberUnfin.forEach(m => {
+    const g = GROUP_MAP[m.g];
+    items.push(`<div class="unfin-item"><span><span class="g-tag" style="background:${g.color};margin-right:4px;">${g.name}</span><strong>${m.name}</strong></span><span class="badge b-gold">本日の練習/ソロ未</span></div>`);
+  });
+  setHTML('unfin-list', items.join(''));
+  openModal('modal-unfin');
+}
+function proceedAfterUnfin() {
+  SFX.click();
+  closeModal('modal-unfin');
+  openDailyDiaryModal();
+}
+
+function openDailyDiaryModal() {
+  const mId = state.memberIds[Math.floor(Math.random() * state.memberIds.length)];
+  const m = MEMBER_MAP[mId] || MEMBER_MAP[state.memberIds[0]];
+  const g = GROUP_MAP[m.g];
+  const st = getStageObj();
+  const dateStr = `第${state.week}週・${DAYS[state.dayIdx]}曜日`;
+  const gDone = state.todayDoneG || [];
+  const sDone = state.todayDoneS || [];
+
+  let body = '';
+  if (gDone.length > 0 && sDone.length > 0) {
+    body = `「${st.name}」の今日も、みんなで「${gDone.join('・')}」を全力でやりきったよ！個人でも「${sDone[0]}」ができて成長を感じたな。絶対に大きなステージへ行こうね！`;
+  } else if (gDone.length > 0) {
+    body = `今日は${state.groupName}みんなで「${gDone.join('・')}」を頑張った！${st.shortName}だけど、一人ひとりの熱量はドーム級だよ。明日も前を向いていこう！`;
+  } else if (sDone.length > 0) {
+    body = `今日は「${sDone[0]}」に集中した1日だった！地道な積み重ねがきっと大きなステージにつながるはず。おやすみなさい！`;
+  } else {
+    body = `${st.shortName}の今日もあっという間だったな。明日は自主練もイベントも思いっきり頑張って、もっとたくさんの人に${state.groupName}を知ってもらおう！`;
+  }
+
+  setText('diary-modal-title', `${m.name}の1日の振り返り日記`);
+  const av = $('diary-avatar');
+  if (av) { av.style.background = g.color; av.textContent = m.name.slice(0, 1); }
+  const tag = $('diary-group-tag');
+  if (tag) { tag.style.background = g.color; tag.textContent = g.name; }
+  setText('diary-member-name', m.name);
+  setText('diary-date', `${dateStr}（${st.shortName}）`);
+  setText('diary-body', body);
+
+  if (!Array.isArray(state.diaries)) state.diaries = [];
+  state.diaries.unshift({ date: dateStr, memberName: m.name, groupName: g.name, color: g.color, body });
+  if (state.diaries.length > 50) state.diaries.pop();
+  state.todayDoneG = [];
+  state.todayDoneS = [];
+  save();
+
+  openModal('modal-diary');
+}
+
+function finishDiaryAndAdvance() {
+  SFX.click();
+  closeModal('modal-diary');
+  if (pendingAdvanceMode === 'week') advanceWeek();
+  else advanceDay();
+}
+function advanceDay() {
+  if (state.dayIdx < 6) {
+    state.dayIdx += 1;
+    updateHeaderAndDateLabels();
+    save();
+    renderHome();
+    const st = $('tab-schedule');
+    if (st && !st.classList.contains('hidden')) renderScheduleView();
+    openStampModal();
+  } else {
+    advanceWeek();
+  }
+}
+function advanceWeek() {
+  state.week += 1;
+  state.dayIdx = 0;
+  state.hp = Math.min(100, state.hp + 30);
+  state.memberIds.forEach(id => {
+    ensureMemberData(id);
+    state.mData[id].hp = Math.min(100, state.mData[id].hp + 30);
+  });
+  generateWeeklySchedule();
+  checkTrophies();
+  updateHeaderAndDateLabels();
+  save();
+  const st = getStageObj();
+  addLog(`📅 第${state.week}週スタート！（ステージ${st.rank}：${st.shortName}）`);
+  setText('wk-title', `第${state.week}週 スタート！`);
+  setText('wk-desc', `現在のステージ：ステージ${st.rank}「${st.name}」（週${st.weeklyCount}件）`);
+  setHTML('wk-lineup', state.groupEvents.map(ev =>
+    `<div class="log-item"><span class="day-chip">${DAYS[ev.dayIdx]}曜</span><strong style="flex:1;">${ev.ico} ${ev.name}</strong><span class="badge b-cyan">全員</span></div>`
+  ).join(''));
+  SFX.fanfare();
+  fireConfetti();
+  openModal('modal-weekly');
+  renderHome();
+  const tab = $('tab-schedule');
+  if (tab && !tab.classList.contains('hidden')) renderScheduleView();
+}
+
+// =========================================================================
+// 6. HOME, SCHEDULE, MEMBERS, RECORDS RENDERING
+// =========================================================================
+function buildRadarSVG(vals) {
+  const s = 180, cx = 90, cy = 90, R = 58, maxS = Math.max(110, ...vals) * 1.1;
+  const pt = (i, r) => { const a = Math.PI * 2 * i / 5 - Math.PI / 2; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+  let g = '';
+  for (let l = 1; l <= 4; l++) g += `<polygon points="${[0,1,2,3,4].map(i => pt(i, R * l / 4).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,0.16)"/>`;
+  let sp = '', lb = '';
+  STAT_META.forEach((m, i) => {
+    const [x, y] = pt(i, R);
+    sp += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.16)"/>`;
+    const [lx, ly] = pt(i, R + 18);
+    lb += `<text x="${lx}" y="${ly + 3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e2e8f0">${m.label}</text>`;
+  });
+  return `<svg viewBox="0 0 ${s} ${s}" style="width:100%;height:100%;overflow:visible;">${g}${sp}<polygon points="${vals.map((v, i) => pt(i, Math.max(0.12, v / maxS) * R).join(',')).join(' ')}" fill="rgba(255,79,163,0.28)" stroke="#ff4fa3" stroke-width="2.2"/>${lb}</svg>`;
+}
+
+function renderHome() {
+  renderWeekBar('week-bar-home');
+  updateHeaderAndDateLabels();
+  const st = getStageObj(), nextSt = getNextStageObj();
+  const stats = getStats(), need = expNeed(state.level), chem = getChemistry(state.memberIds);
+
+  setText('dash-stage-badge', `ステージ${st.rank}：${st.name}`);
+  setText('dash-lv', `Lv.${state.level}`);
+  setText('dash-chem', `${chem.label} +${chem.bonus}%`);
+  setText('dash-name', state.groupName);
+  setText('dash-fans', state.fans.toLocaleString());
+  setText('dash-gleft', `${state.groupEvents.filter(e => !e.done).length}件`);
+  setText('dash-power', stats.reduce((a, b) => a + b, 0).toLocaleString());
+  setHTML('dash-stage-banner', nextSt
+    ? `<span>🏟️ 現在：<strong>${st.name}</strong>（週${st.weeklyCount}件）</span><span style="color:var(--gold);">次のステージ「${nextSt.shortName}」まで：Lv.${nextSt.minLv} ＆ ファン${nextSt.minFans.toLocaleString()}人</span>`
+    : `<span style="color:var(--gold);">👑 最高ステージ「${st.name}」到達！世界の頂点で輝こう！</span>`
+  );
+  setText('dash-exp-text', `${state.exp} / ${need}`);
+  const expBar = $('dash-exp-bar'); if (expBar) expBar.style.width = `${Math.min(100, (state.exp / need) * 100)}%`;
+  setText('dash-hp-text', `${state.hp} / 100`);
+  const hpBar = $('dash-hp-bar'); if (hpBar) hpBar.style.width = `${state.hp}%`;
+  setHTML('dash-radar', buildRadarSVG(stats));
+  setHTML('dash-stats', STAT_META.map((sm, i) =>
+    `<div style="margin-bottom:7px;">
+      <div class="bar-head"><span>${sm.label}</span><span style="color:${sm.color}">${stats[i]}</span></div>
+      <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${Math.min(100, (stats[i] / 180) * 100)}%;background:${sm.color};"></div></div>
+    </div>`
+  ).join(''));
+  setHTML('home-gjobs-preview', state.groupEvents.map(ev =>
+    `<div class="log-item"><span class="day-chip">${DAYS[ev.dayIdx]}曜</span><strong style="flex:1;">${ev.ico} ${ev.name}</strong>${ev.done ? `<span class="badge b-green">完了</span>` : `<button class="btn-cyan" style="padding:4px 9px;font-size:11px;" onclick="launchGroupJob('${ev.uid}')">挑む</button>`}</div>`
+  ).join(''));
+}
+
+function renderGroupJobCard(ev) {
+  const isToday = ev.dayIdx === state.dayIdx;
+  const btnLbl = ev.kind === 'live' ? '🎵 今すぐ挑む' : ev.kind === 'interview' ? '🎤 取材開始' : '全員で実行！';
+  return `<div class="ev-card ${ev.done ? 'done' : ''} ${isToday && !ev.done ? 'today-ev' : ''}">
+    <div class="ev-top">
+      <div style="display:flex;align-items:center;gap:6px;"><span class="day-chip">${DAYS[ev.dayIdx]}曜</span><strong style="font-size:13.5px;">${ev.ico} ${ev.name}</strong></div>
+      ${ev.done ? `<span class="badge b-green">全員完了</span>` : isToday ? `<span class="badge b-gold">★今日</span>` : `<span class="badge b-cyan">全員</span>`}
+    </div>
+    <div style="font-size:11px;color:var(--text-dim);">${ev.desc}</div>
+    ${ev.done ? '' : `<div style="display:flex;justify-content:flex-end;"><button class="${ev.kind === 'live' ? 'btn-primary' : 'btn-cyan'}" style="padding:6px 12px;font-size:11.5px;" onclick="launchGroupJob('${ev.uid}')">${btnLbl}</button></div>`}
+  </div>`;
+}
+function renderScheduleView() {
+  renderWeekBar('week-bar-sched');
+  updateHeaderAndDateLabels();
+  const st = getStageObj();
+  setText('sched-stage-desc', `ステージ${st.rank}「${st.name}」｜${st.desc}`);
+  setText('shared-gjob-count', `今週${state.groupEvents.length}件（残り${state.groupEvents.filter(e => !e.done).length}件）`);
+  setHTML('shared-avatar-row', `<span style="font-size:11px;font-weight:800;color:#cbd5e1;margin-right:4px;">全員参加：</span>` +
+    state.memberIds.map(id => {
+      const m = MEMBER_MAP[id], g = GROUP_MAP[m.g];
+      return `<div class="mini-av" title="${m.name}" style="background:${g.color}">${m.name.slice(0, 1)}</div>`;
+    }).join(''));
+  setHTML('shared-group-jobs', state.groupEvents.map(renderGroupJobCard).join(''));
+  if (selectedSchedMemberId) renderMemberScheduleDetail();
+  else renderSchedMembersGrid();
+}
+function backToSchedMembers() {
+  selectedSchedMemberId = null;
+  document.body.classList.remove('in-sched-detail');
+  addClass('sched-sticky-bar', 'hidden');
+  removeClass('sched-member-list-wrap', 'hidden');
+  addClass('sched-detail-wrap', 'hidden');
+  renderSchedMembersGrid();
+}
+function renderSchedMembersGrid() {
+  setHTML('sched-members-grid', state.memberIds.map(id => {
+    const m = MEMBER_MAP[id], g = GROUP_MAP[m.g];
+    ensureMemberData(id);
+    const md = state.mData[id];
+    const hpCol = md.hp >= 60 ? '#34d399' : md.hp >= 30 ? '#fbbf24' : '#fb7185';
+    const doneToday = getMemberTodaySoloDone(id);
+    const statusTxt = doneToday ? `済：${doneToday}` : (md.lv === 1 ? '自主練＆個人LIVE' : `ソロ解放済(Lv.${md.lv})`);
+    return `<button class="sm-card" onclick="openMemberSchedule('${id}')">
+      <div class="bar-top" style="background:${g.color};"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="sm-avatar" style="background:${g.color}">${m.name.slice(0, 1)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14.5px;">${m.name} ${id === state.leaderId ? '👑' : ''}${id === state.centerId ? '⭐' : ''}</strong>
+            <span class="badge b-cyan" style="font-size:10px;">Lv.${md.lv}</span>
+          </div>
+          <div style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">本日(${DAYS[state.dayIdx]})：${statusTxt}</div>
+        </div>
+      </div>
+      <div class="bar-track" style="height:5px;margin-top:2px;"><div class="bar-fill" style="width:${md.hp}%;background:${hpCol};"></div></div>
+    </button>`;
+  }).join(''));
+}
+function openMemberSchedule(id) {
+  SFX.click();
+  selectedSchedMemberId = id;
+  document.body.classList.add('in-sched-detail');
+  removeClass('sched-sticky-bar', 'hidden');
+  addClass('sched-member-list-wrap', 'hidden');
+  removeClass('sched-detail-wrap', 'hidden');
+  renderMemberScheduleDetail();
+}
+function renderMemberScheduleDetail() {
+  const id = selectedSchedMemberId; if (!id || !MEMBER_MAP[id]) return;
+  const m = MEMBER_MAP[id], g = GROUP_MAP[m.g];
+  ensureMemberData(id);
+  const md = state.mData[id];
+  const need = mExpNeed(md.lv);
+
+  setHTML('sched-detail-head', `
+    <div style="display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:16px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.14);">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="sm-avatar" style="background:${g.color};width:48px;height:48px;font-size:21px;">${m.name.slice(0, 1)}</div>
+        <div style="flex:1;">
+          <span class="g-tag" style="background:${g.color}">${g.name}</span> <span class="badge b-gold">個別Lv.${md.lv}</span>
+          <div style="font-size:18px;font-weight:900;margin-top:2px;">${m.name}｜体力 ${md.hp}%</div>
+        </div>
+      </div>
+      <div class="bar-head"><span>個別EXP（次のLvでソロ解放UP！）</span><span>${md.exp} / ${need}</span></div>
+      <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${Math.min(100, (md.exp / need) * 100)}%;background:linear-gradient(90deg,var(--gold),var(--pink));"></div></div>
+    </div>`);
+
+  // 上段：本日（現在の曜日）のソロ予定（個人TikTok配信＋自主練＋解放済ソロ）
+  const doneToday = getMemberTodaySoloDone(id);
+  const unlockedSolos = SOLO_ACTIONS.filter(a => a.type === 'solo' && md.lv >= a.minLv);
+
+  setHTML('sd-today-solo-box', `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;color:#ffadd6;">✨ 本日（${DAYS[state.dayIdx]}曜日）のソロ予定</h3>
+      <span class="badge ${unlockedSolos.length > 0 ? 'b-gold' : 'b-lock'}">
+        ${unlockedSolos.length > 0 ? `ソロ仕事 ${unlockedSolos.length}件 解放済` : '自主練＆個人TikTok LIVE'}
+      </span>
+    </div>
+    <div class="unlock-row">
+      <span class="badge ${md.lv >= 2 ? 'b-green' : 'b-lock'}">${md.lv >= 2 ? '✓' : '🔒'} Lv.2 SNS/スナップ</span>
+      <span class="badge ${md.lv >= 3 ? 'b-green' : 'b-lock'}">${md.lv >= 3 ? '✓' : '🔒'} Lv.3 ラジオ/Web</span>
+      <span class="badge ${md.lv >= 4 ? 'b-green' : 'b-lock'}">${md.lv >= 4 ? '✓' : '🔒'} Lv.4 雑誌/バラエティ</span>
+      <span class="badge ${md.lv >= 5 ? 'b-green' : 'b-lock'}">${md.lv >= 5 ? '✓' : '🔒'} Lv.5 ドラマ/冠/写真集</span>
+    </div>
+    ${doneToday
+      ? `<div class="ev-card done" style="margin-top:8px;">
+           <div class="ev-top"><strong>✓ 本日のソロ予定は完了しました！</strong><span class="badge b-green">${doneToday}</span></div>
+           <div style="font-size:11.5px;color:var(--text-dim);">お疲れさまでした！下の全体（グループ仕事）へ戻りましょう。</div>
+         </div>
+         <div class="return-to-group-banner">
+           <span style="font-size:12.5px;font-weight:900;color:var(--cyan);">👇 ソロ完了！下の全体（グループ仕事）に戻る</span>
+           <button class="btn-cyan" style="padding:8px 14px;font-size:12px;" onclick="scrollToGroupSection()">全体へ戻る ↓</button>
+         </div>`
+      : `<div style="font-size:11.5px;color:var(--text-dim);margin-top:6px;">今日のアクションを1つ選んで実行しよう：</div>
+         <div class="action-choices-grid">
+           ${SOLO_ACTIONS.map(act => {
+             const locked = md.lv < act.minLv;
+             const isTT = act.type === 'tiktok';
+             return `<button class="choice-card ${locked ? 'locked' : ''} ${isTT ? 'tiktok-solo' : ''}" ${locked ? 'disabled' : `onclick="runMemberTodayAction('${id}','${act.id}')"`}>
+               <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                 <strong style="font-size:13px;">${locked ? '🔒' : act.ico} ${act.name}</strong>
+                 <span class="badge ${locked ? 'b-lock' : isTT ? 'b-pink' : act.type === 'solo' ? 'b-gold' : 'b-cyan'}" style="font-size:9px;">
+                   ${locked ? `Lv.${act.minLv}解放` : isTT ? '個人LIVE' : act.type === 'solo' ? 'ソロ仕事' : act.type === 'rest' ? '回復' : '自主練'}
+                 </span>
+               </div>
+               <div style="font-size:10.5px;color:var(--text-dim);">EXP+${act.exp} / ファン+${act.fans} / 体力${act.hpCost <= 0 ? '+' + Math.abs(act.hpCost) : '-' + act.hpCost}</div>
+             </button>`;
+           }).join('')}
+         </div>`
+    }
+  `);
+
+  // 下段：グループ仕事全部（全体）
+  setHTML('sd-group-list', state.groupEvents.map(renderGroupJobCard).join(''));
+}
+
+function renderMembersTab() {
+  setHTML('members-status-grid', state.memberIds.map(id => {
+    const m = MEMBER_MAP[id], g = GROUP_MAP[m.g];
+    ensureMemberData(id);
+    const md = state.mData[id];
+    const hpCol = md.hp >= 60 ? '#34d399' : md.hp >= 30 ? '#fbbf24' : '#fb7185';
+    const soloCnt = SOLO_ACTIONS.filter(a => a.type === 'solo' && md.lv >= a.minLv).length;
+    return `<div class="glass-card panel" style="padding:14px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div class="sm-avatar" style="background:${g.color}">${m.name.slice(0, 1)}</div>
+        <div><span class="g-tag" style="background:${g.color}">${g.name}</span> <span class="badge b-gold">Lv.${md.lv}</span><div style="font-size:15px;font-weight:900;margin-top:2px;">${m.name}</div></div>
+      </div>
+      <div class="bar-head"><span>体力</span><span style="color:${hpCol}">${md.hp}%</span></div>
+      <div class="bar-track" style="height:6px;margin-bottom:8px;"><div class="bar-fill" style="width:${md.hp}%;background:${hpCol};"></div></div>
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">
+        個人ファン：<strong style="color:var(--gold);">${(md.fans || 10).toLocaleString()}</strong> ｜ ソロ解放：<strong style="color:var(--cyan);">${soloCnt}件</strong>
+      </div>
+      ${STAT_META.map((sm, i) => `<div style="display:flex;justify-content:space-between;font-size:10.5px;"><span>${sm.label}</span><span style="color:${sm.color};font-weight:800;">${md.stats[i]}</span></div>`).join('')}
+    </div>`;
+  }).join(''));
+}
+
+function renderRecordsTab() {
+  const ds = state.diaries || [];
+  setText('rec-diary-count', `${ds.length}件`);
+  setHTML('rec-diaries', ds.length ? ds.map(d =>
+    `<div class="log-item" style="align-items:flex-start;flex-direction:column;gap:4px;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;">
+        <span class="badge b-violet">${d.date}</span>
+        <span class="g-tag" style="background:${d.color}">${d.groupName}</span>
+        <strong>${d.memberName}</strong>
+      </div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.55;">${d.body}</div>
+    </div>`
+  ).join('') : `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:24px;">まだ振り返り日記はありません。「次の日へ」進むと記録されます。</div>`);
+
+  setHTML('rec-logs', state.logs.length ? state.logs.slice(0, 45).map(l =>
+    `<div class="log-item"><span class="badge b-cyan" style="flex-shrink:0;">${l.label}</span><span style="flex:1;">${l.text}</span></div>`
+  ).join('') : `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:24px;">活動ログはまだありません</div>`);
+
+  setText('rec-song-count', `${state.songs.length}曲`);
+  setHTML('rec-songs', state.songs.length ? state.songs.map(sg =>
+    `<div class="song-item"><strong>♪ ${sg.title}</strong><span style="color:var(--gold);font-weight:900;">${sg.rank} (${sg.score})</span></div>`
+  ).join('') : `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:24px;">まだ披露した楽曲はありません</div>`);
+
+  setText('rec-trophy-count', `${state.trophies.length} / ${TROPHIES.length}`);
+  setHTML('rec-trophies', TROPHIES.map(t => {
+    const d = state.trophies.includes(t.id);
+    return `<div class="trophy ${d ? 'done' : ''}"><span style="font-size:20px;">${d ? t.ico : '🔒'}</span><div><div style="font-size:11.5px;font-weight:900;">${t.name}</div><div style="font-size:9.5px;color:var(--text-dim);">${t.desc}</div></div></div>`;
+  }).join(''));
+
+  switchRecSub(currentRecSub);
+}
+
+// =========================================================================
+// 7. GROUP & SOLO ACTION EXECUTION
+// =========================================================================
+function launchGroupJob(uid) {
+  const ev = state.groupEvents.find(e => e.uid === uid);
+  if (!ev || ev.done) return;
+  window.__pendingGroupEvUid = uid;
+  if (ev.kind === 'live') openSongModal();
+  else if (ev.kind === 'interview') startInterview();
+  else if (ev.kind === 'dance') startDanceGame('group', uid);
+  else if (ev.kind === 'tiktok') startTikTokLive(uid, null);
+  else completeGroupEventAll(uid);
+}
+
+function completeGroupEventAll(uid, titleOverride = '', extraExp = 0, extraFans = 0) {
+  const ev = state.groupEvents.find(e => e.uid === uid);
+  if (!ev || ev.done) return;
+  ev.done = true;
+  if (!Array.isArray(state.todayDoneG)) state.todayDoneG = [];
+  state.todayDoneG.push(ev.name);
+  if (ev.id === 'mall_live') state.mallCount = (state.mallCount || 0) + 1;
+
+  const gExp = ev.exp + extraExp, gFans = ev.fans + extraFans;
+  state.hp = Math.max(0, Math.min(100, state.hp - ev.hpCost));
+  const comments = state.memberIds.map(id => {
+    ensureMemberData(id);
+    const m = MEMBER_MAP[id], g = GROUP_MAP[m.g], md = state.mData[id];
+    md.hp = Math.max(0, Math.min(100, md.hp - Math.round(ev.hpCost * 0.6)));
+    md.exp += Math.round(gExp * 0.7);
+    md.fans = (md.fans || 10) + Math.round(gFans / state.memberIds.length);
+    let lvUp = false;
+    while (md.exp >= mExpNeed(md.lv)) { md.exp -= mExpNeed(md.lv); md.lv += 1; lvUp = true; }
+    for (let i = 0; i < 5; i++) md.stats[i] += ev.st[i] || 1;
+    const lines = ['「全員でやるとやっぱり最高だね！」', '「手応えバッチリ！次もかまそう！」', '「もっと大きなステージへ行こう！」'];
+    return `<div class="log-item"><div style="display:flex;align-items:center;gap:8px;"><div class="mini-av" style="background:${g.color};width:26px;height:26px;font-size:11px;">${m.name.slice(0, 1)}</div><div><strong>${m.name}</strong> ${lvUp ? '<span class="badge b-gold">LvUP!</span>' : ''}<div style="font-size:11px;color:var(--text-dim);">${lines[Math.floor(Math.random() * lines.length)]}</div></div></div></div>`;
+  });
+  grantGroupExp(gExp, gFans, ev.st);
+  addLog(`${ev.ico} 全員で「${titleOverride || ev.name}」完了！（EXP+${gExp} / ファン+${gFans}）`);
+  setText('gr-title', `${ev.ico} ${titleOverride || ev.name}`);
+  setHTML('gr-chips', `<span class="badge b-cyan">全員 EXP+${gExp}</span><span class="badge b-gold">ファン +${gFans.toLocaleString()}</span>`);
+  setHTML('gr-comments', comments.join(''));
+  SFX.fanfare();
+  fireConfetti();
+  openModal('modal-group-result');
+  renderHome();
+  const st = $('tab-schedule');
+  if (st && !st.classList.contains('hidden')) renderScheduleView();
+}
+
+function runMemberTodayAction(mId, actId) {
+  if (getMemberTodaySoloDone(mId)) return;
+  const act = SOLO_MAP[actId]; if (!act) return;
+  ensureMemberData(mId);
+  const m = MEMBER_MAP[mId], md = state.mData[mId];
+  if (md.lv < act.minLv) { showToast(`個別Lv.${act.minLv}で解放されます`); return; }
+
+  // ソロの「個人TikTok LIVE配信」を起動！
+  if (actId === 'tt_solo') {
+    startTikTokLive(null, mId);
+    return;
+  }
+  // 休養（体力回復）以外はリズムゲームを起動！
+  if (act.type !== 'rest') {
+    startDanceGame('solo', mId, actId);
+    return;
+  }
+
+  finishMemberTodayAction(mId, actId, 0, 0);
+}
+
+function finishMemberTodayAction(mId, actId, bonusExp = 0, bonusFans = 0, tag = '') {
+  if (getMemberTodaySoloDone(mId)) return;
+  const act = SOLO_MAP[actId]; if (!act) return;
+  ensureMemberData(mId);
+  const m = MEMBER_MAP[mId], md = state.mData[mId];
+
+  if (!state.soloDoneMap[mId]) state.soloDoneMap[mId] = {};
+  state.soloDoneMap[mId][getTodaySoloKey()] = tag ? `${act.name}(${tag})` : act.name;
+  if (!Array.isArray(state.todayDoneS)) state.todayDoneS = [];
+  state.todayDoneS.push(`${m.name}の${act.name}`);
+  if (act.type === 'solo' || act.type === 'tiktok') state.soloJobCount = (state.soloJobCount || 0) + 1;
+
+  const totalExp = act.exp + bonusExp;
+  const totalFans = act.fans + bonusFans;
+  md.hp = Math.max(0, Math.min(100, md.hp - act.hpCost));
+  md.exp += totalExp;
+  md.fans = (md.fans || 10) + totalFans;
+  for (let i = 0; i < 5; i++) md.stats[i] += act.st[i] || 0;
+  if (bonusExp >= 20 && actId === 'prac_dance') md.stats[1] += 2; // ダンスボーナス
+  let lvUp = false;
+  while (md.exp >= mExpNeed(md.lv)) { md.exp -= mExpNeed(md.lv); md.lv += 1; lvUp = true; }
+
+  grantGroupExp(Math.round(totalExp * 0.5), totalFans, act.st.map(v => v > 0 ? 1 : 0));
+  addLog(`${act.ico} ${m.name}「${act.name}${tag ? `・${tag}` : ''}」完了${lvUp ? ` → Lv.${md.lv}にUP!` : ''}`);
+  SFX.correct();
+  showToast(`${m.name} ${act.line}${lvUp ? ` 🎉Lv.${md.lv}UP!` : ''}`);
+  renderMemberScheduleDetail();
+  // ソロ仕事完了後、下の全体（グループ仕事）セクションへ自動スクロール！
+  setTimeout(scrollToGroupSection, 480);
+}
+
+// =========================================================================
+// 8. LIVE RHYTHM GAME (20s) & INTERVIEW MINIGAME (8s x 4)
+// =========================================================================
+function openSongModal() { SFX.click(); openModal('modal-song'); }
+function setSongPreset(n) { SFX.click(); const el = $('input-song-title'); if (el) el.value = n; }
+const live = { active: false, songTitle: '', score: 0, combo: 0, maxCombo: 0, notes: [], floats: [], elapsed: 0, duration: 20, sp: 0, raf: null, last: 0, hitY: 0, lx: [0, 0, 0], w: 0, h: 0 };
+const LCOL = ['#ff4fa3', '#22d3ee', '#fbbf24'];
+
+function startLiveGame() {
+  live.songTitle = ($('input-song-title')?.value || '').trim() || '全力☆エビダン';
+  closeModal('modal-song'); SFX.click();
+  live.active = true; live.score = 0; live.combo = 0; live.maxCombo = 0;
+  live.notes = []; live.floats = []; live.elapsed = 0; live.sp = 0.35;
+  setText('live-song-label', `♪ ${live.songTitle}`);
+  setText('live-score', '0'); setText('live-combo', '0 COMBO');
+  const fv = $('live-fever-label'); if (fv) fv.style.visibility = 'hidden';
+  removeClass('live-stage', 'fever'); removeClass('live-stage', 'hidden');
+
+  const cv = $('live-canvas'), wrap = cv?.parentElement; if (!cv || !wrap) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  live.w = wrap.clientWidth; live.h = wrap.clientHeight;
+  cv.width = live.w * dpr; cv.height = live.h * dpr;
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  live.hitY = live.h - 68;
+  const span = Math.min(live.w * 0.78, 460), sx = live.w / 2 - span / 2;
+  live.lx = [sx + span / 6, live.w / 2, sx + span * 5 / 6];
+  live.last = performance.now();
+  live.raf = requestAnimationFrame(loopLive);
+}
+function abortLive() { live.active = false; cancelAnimationFrame(live.raf); addClass('live-stage', 'hidden'); }
+function drawStar(ctx, x, y, R, r, col) {
+  ctx.save(); ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? R : r, a = Math.PI / 5 * i - Math.PI / 2;
+    i === 0 ? ctx.moveTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad) : ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+  }
+  ctx.closePath(); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+}
+function loopLive(ts) {
+  if (!live.active) return;
+  const dt = Math.min(0.05, (ts - live.last) / 1000);
+  live.last = ts; live.elapsed += dt;
+  setText('live-time-label', `残り ${Math.max(0, Math.ceil(live.duration - live.elapsed))}秒`);
+  if (live.elapsed < live.duration - 1.5) {
+    live.sp -= dt;
+    if (live.sp <= 0) {
+      live.notes.push({ lane: Math.floor(Math.random() * 3), y: -22, v: 265 + Math.min(live.elapsed * 4, 80) });
+      live.sp = Math.max(0.42, 0.7 - live.elapsed * 0.01) + Math.random() * 0.14;
+    }
+  }
+  const cv = $('live-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, live.w, live.h);
+  live.lx.forEach((x, i) => {
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, live.h); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.arc(x, live.hitY, 29, 0, Math.PI * 2);
+    ctx.strokeStyle = LCOL[i]; ctx.lineWidth = 4; ctx.shadowColor = LCOL[i]; ctx.shadowBlur = live.combo >= 10 ? 22 : 10; ctx.stroke(); ctx.restore();
+  });
+  for (let i = live.notes.length - 1; i >= 0; i--) {
+    const n = live.notes[i]; n.y += n.v * dt;
+    if (n.y > live.hitY + 70) { live.notes.splice(i, 1); judgeLive('MISS', live.lx[n.lane]); continue; }
+    drawStar(ctx, live.lx[n.lane], n.y, 21, 9.5, LCOL[n.lane]);
+  }
+  for (let i = live.floats.length - 1; i >= 0; i--) {
+    const f = live.floats[i]; f.y -= 42 * dt; f.life -= dt * 1.5;
+    if (f.life <= 0) { live.floats.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = f.life; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = f.c; ctx.fillText(f.t, f.x, f.y); ctx.restore();
+  }
+  if (live.elapsed >= live.duration && live.notes.length === 0) { finishLive(); return; }
+  live.raf = requestAnimationFrame(loopLive);
+}
+function hitLane(lane) {
+  if (!live.active) return;
+  const b = $(`lane-btn-${lane}`); if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); }
+  let bi = -1, bd = 9999;
+  for (let i = 0; i < live.notes.length; i++) {
+    if (live.notes[i].lane !== lane) continue;
+    const d = Math.abs(live.notes[i].y - live.hitY);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  if (bi === -1 || bd > 68) { judgeLive('MISS', live.lx[lane]); return; }
+  live.notes.splice(bi, 1);
+  judgeLive(bd <= 22 ? 'PERFECT' : bd <= 42 ? 'GREAT' : 'GOOD', live.lx[lane]);
+}
+function judgeLive(k, x) {
+  const mul = live.combo >= 10 ? 1.5 : 1;
+  if (k === 'MISS') { live.combo = 0; SFX.miss(); live.floats.push({ t: 'MISS', x, y: live.hitY - 32, c: '#fb7185', life: 1 }); }
+  else {
+    live.combo++; if (live.combo > live.maxCombo) live.maxCombo = live.combo;
+    live.score += Math.round((k === 'PERFECT' ? 300 : k === 'GREAT' ? 200 : 100) * mul);
+    k === 'PERFECT' ? SFX.star(live.combo) : SFX.great();
+    live.floats.push({ t: k, x, y: live.hitY - 32, c: k === 'PERFECT' ? '#fbbf24' : k === 'GREAT' ? '#22d3ee' : '#34d399', life: 1 });
+  }
+  setText('live-score', live.score.toLocaleString());
+  setText('live-combo', `${live.combo} COMBO`);
+  const isFv = live.combo >= 10;
+  toggleClass('live-stage', 'fever', isFv);
+  const fvEl = $('live-fever-label'); if (fvEl) fvEl.style.visibility = isFv ? 'visible' : 'hidden';
+}
+window.addEventListener('keydown', e => {
+  if (!live.active) return;
+  const k = e.key.toLowerCase();
+  if (k === 'd' || k === 'arrowleft') hitLane(0);
+  else if (k === 'f' || k === ' ' || k === 'arrowdown') { e.preventDefault(); hitLane(1); }
+  else if (k === 'j' || k === 'arrowright') hitLane(2);
+});
+function finishLive() {
+  live.active = false; cancelAnimationFrame(live.raf); addClass('live-stage', 'hidden');
+  const rank = live.score >= 4500 ? 'S' : live.score >= 2800 ? 'A' : live.score >= 1500 ? 'B' : 'C';
+  state.songs.unshift({ title: live.songTitle, rank, score: live.score, maxCombo: live.maxCombo });
+  const uid = window.__pendingGroupEvUid; window.__pendingGroupEvUid = null;
+  if (uid) completeGroupEventAll(uid, `ライブ「${live.songTitle}」ランク${rank}`, Math.round(live.maxCombo * 2), Math.round(live.score * 0.05));
+  else renderHome();
+}
+
+const iv = { qs: [], i: 0, score: 0, perf: 0, t: 8, tid: null, ans: false, opts: [] };
+function startInterview() {
+  SFX.click();
+  iv.qs = [...INTERVIEW_POOL].sort(() => Math.random() - 0.5).slice(0, 4);
+  iv.i = 0; iv.score = 0; iv.perf = 0;
+  openModal('modal-interview'); showIvQ();
+}
+function fmtIv(s) {
+  return s.replace(/\{G\}/g, state.groupName).replace(/\{L\}/g, MEMBER_MAP[state.leaderId]?.name || 'リーダー').replace(/\{C\}/g, MEMBER_MAP[state.centerId]?.name || 'センター');
+}
+function showIvQ() {
+  iv.ans = false; iv.t = 8;
+  const q = iv.qs[iv.i];
+  setText('iv-progress', `🎤 取材 ${iv.i + 1} / 4`);
+  setText('iv-question', fmtIv(q.q));
+  addClass('iv-feedback', 'hidden');
+  iv.opts = [
+    { k: 'best', t: fmtIv(q.best), r: q.repB },
+    { k: 'safe', t: fmtIv(q.safe), r: q.repS },
+    { k: 'bad',  t: fmtIv(q.bad),  r: q.repW },
+  ].sort(() => Math.random() - 0.5);
+  setHTML('iv-choices', iv.opts.map((o, idx) => `<button class="iv-choice" onclick="ansIv('${o.k}',${idx})">${o.t}</button>`).join(''));
+  clearInterval(iv.tid); let lb = 3;
+  iv.tid = setInterval(() => {
+    iv.t = Math.max(0, iv.t - 0.08);
+    setText('iv-timer-num', `${iv.t.toFixed(1)}s`);
+    const b = $('iv-tbar'); if (b) { b.style.width = `${(iv.t / 8) * 100}%`; b.classList.toggle('warn', iv.t <= 3); }
+    if (iv.t <= lb && iv.t > 0) { SFX.tick(); lb--; }
+    if (iv.t <= 0) { clearInterval(iv.tid); ansIv('to', -1); }
+  }, 80);
+}
+function ansIv(k, idx) {
+  if (iv.ans) return; iv.ans = true; clearInterval(iv.tid);
+  document.querySelectorAll('.iv-choice').forEach(b => b.disabled = true);
+  const sb = Math.round(iv.t * 5); let h = '', c = '', r = '';
+  if (k === 'best') { iv.perf++; iv.score += 35 + sb; h = `神対応！（+${sb}）`; c = 'var(--gold)'; r = iv.opts[idx]?.r || ''; SFX.correct(); }
+  else if (k === 'safe') { iv.score += 18; h = 'ナイス！'; c = 'var(--cyan)'; r = iv.opts[idx]?.r || ''; SFX.great(); }
+  else if (k === 'bad') { iv.score += 4; h = 'ヒヤッ…'; c = 'var(--danger)'; r = iv.opts[idx]?.r || ''; SFX.wrong(); }
+  else { h = '時間切れ！'; c = 'var(--danger)'; r = '記者「おっと時間です！」'; SFX.wrong(); }
+  const fb = $('iv-fb-badge'); if (fb) { fb.textContent = h; fb.style.color = c; }
+  setText('iv-fb-reporter', r);
+  setText('iv-next-btn', iv.i < 3 ? '次へ →' : '結果を見る！');
+  removeClass('iv-feedback', 'hidden');
+}
+function nextInterviewQ() { SFX.click(); iv.i++; iv.i < 4 ? showIvQ() : finishIv(); }
+function finishIv() {
+  closeModal('modal-interview');
+  state.ivCount = (state.ivCount || 0) + 1;
+  const uid = window.__pendingGroupEvUid; window.__pendingGroupEvUid = null;
+  if (uid) completeGroupEventAll(uid, `取材（神対応${iv.perf}/4）`, Math.round(iv.score * 0.5), iv.score * 2);
+  else renderHome();
+}
+
+// =========================================================================
+// 8.5 DANCE PRACTICE TIMING RHYTHM GAME (10 notes)
+// =========================================================================
+const dn = { active: false, mode: 'solo', targetId: null, actId: 'prac_dance', total: 10, spawned: 0, judged: 0, score: 0, combo: 0, maxCombo: 0, notes: [], spTimer: 0, raf: null, last: 0 };
+
+function startDanceGame(mode, targetId, actId = 'prac_dance') {
+  SFX.click();
+  dn.active = true; dn.mode = mode; dn.targetId = targetId; dn.actId = actId;
+  dn.total = 10; dn.spawned = 0; dn.judged = 0; dn.score = 0; dn.combo = 0; dn.maxCombo = 0;
+  dn.notes = []; dn.spTimer = 0.25;
+  const actObj = SOLO_MAP[actId];
+  setText('dn-title', mode === 'group' ? '全体ダンス自主練！タイミング押し' : `${MEMBER_MAP[targetId]?.name || ''}の${actObj?.name || 'ダンス自主練'}！`);
+  setText('dn-progress', `ノーツ 0 / ${dn.total}`);
+  setText('dn-combo', '0 COMBO');
+  setText('dn-score', '0 pt');
+  setText('dn-judge', '狙って…TAP!');
+  setHTML('dance-notes-layer', '');
+  openModal('modal-dance');
+  dn.last = performance.now();
+  dn.raf = requestAnimationFrame(loopDanceGame);
+}
+
+function abortDanceGame() {
+  dn.active = false;
+  cancelAnimationFrame(dn.raf);
+  closeModal('modal-dance');
+}
+
+function loopDanceGame(ts) {
+  if (!dn.active) return;
+  const dt = Math.min(0.05, (ts - dn.last) / 1000);
+  dn.last = ts;
+
+  if (dn.spawned < dn.total) {
+    dn.spTimer -= dt;
+    if (dn.spTimer <= 0) {
+      dn.notes.push({ x: 98, id: `dn_${dn.spawned}` });
+      dn.spawned++;
+      dn.spTimer = 1.05 + Math.random() * 0.25;
+    }
+  }
+
+  for (let i = dn.notes.length - 1; i >= 0; i--) {
+    dn.notes[i].x -= dt * 52;
+    if (dn.notes[i].x < 6) {
+      dn.notes.splice(i, 1);
+      dn.judged++;
+      judgeDance('MISS');
+    }
+  }
+
+  setHTML('dance-notes-layer', dn.notes.map(n =>
+    `<div class="dance-note" style="left:${n.x}%;">♪</div>`
+  ).join(''));
+
+  if (dn.judged >= dn.total && dn.notes.length === 0) {
+    finishDanceGame();
+    return;
+  }
+  dn.raf = requestAnimationFrame(loopDanceGame);
+}
+
+function hitDanceNote() {
+  if (!dn.active || dn.notes.length === 0) return;
+  let bi = -1, bd = 999;
+  for (let i = 0; i < dn.notes.length; i++) {
+    const d = Math.abs(dn.notes[i].x - 22);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  if (bi === -1) return;
+  const flash = $('dance-flash');
+  if (flash) { flash.classList.add('show'); setTimeout(() => flash.classList.remove('show'), 110); }
+
+  if (bd > 18) {
+    judgeDance('MISS');
+    return;
+  }
+  dn.notes.splice(bi, 1);
+  dn.judged++;
+  if (bd <= 5.5) judgeDance('PERFECT!');
+  else if (bd <= 11) judgeDance('GREAT!');
+  else judgeDance('GOOD');
+}
+
+function judgeDance(k) {
+  const el = $('dn-judge');
+  if (k === 'MISS') {
+    dn.combo = 0; SFX.miss();
+    if (el) { el.textContent = 'MISS...'; el.style.color = '#94a3b8'; }
+  } else {
+    dn.combo++; if (dn.combo > dn.maxCombo) dn.maxCombo = dn.combo;
+    const pts = k === 'PERFECT!' ? 300 : k === 'GREAT!' ? 200 : 100;
+    dn.score += pts;
+    k === 'PERFECT!' ? SFX.star(dn.combo) : SFX.great();
+    if (el) {
+      el.textContent = k;
+      el.style.color = k === 'PERFECT!' ? '#fbbf24' : k === 'GREAT!' ? '#22d3ee' : '#34d399';
+    }
+  }
+  setText('dn-progress', `ノーツ ${dn.judged} / ${dn.total}`);
+  setText('dn-combo', `${dn.combo} COMBO`);
+  setText('dn-score', `${dn.score} pt`);
+}
+
+function finishDanceGame() {
+  dn.active = false;
+  cancelAnimationFrame(dn.raf);
+  closeModal('modal-dance');
+  const bonusExp = Math.round(dn.score / 80);
+  const bonusFans = Math.round(dn.score / 60);
+  const rank = dn.score >= 2400 ? 'S' : dn.score >= 1600 ? 'A' : dn.score >= 900 ? 'B' : 'C';
+  if (dn.mode === 'group' && dn.targetId) {
+    completeGroupEventAll(dn.targetId, `自主練・ダンス（ランク${rank}）`, bonusExp, bonusFans);
+  } else if (dn.mode === 'solo' && dn.targetId) {
+    finishMemberTodayAction(dn.targetId, dn.actId || 'prac_dance', bonusExp, bonusFans, `ランク${rank}`);
+  }
+}
+
+window.addEventListener('keydown', e => {
+  if (dn.active && e.key === ' ') {
+    e.preventDefault();
+    hitDanceNote();
+  }
+});
+
+// =========================================================================
+// 8.6 OFFICIAL TIKTOK LIVE MINIGAME (4 Rounds x 9s - Group & Solo)
+// =========================================================================
+const TIKTOK_POOL = [
+  { kind:'comment', prompt:'コメント「推ししか勝たん！今一番ハマってる食べ物は？」',
+    best:'「みんなとリハ後に食べるラーメン！コメントありがとう！」', safe:'「カレーです！」', bad:'「秘密でーすｗ」',
+    hype:['「ラーメン食べに行こ！」「神対応すぎるw」','「沼った…！保存した！」'], badC:['「え、教えないの？ｗ」「草」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！回線がグルグルして映像が止まりかけている！',
+    best:'「一度カメラを止めて落ち着いて声だけで繋ぐよ〜！」', safe:'「ちょっと待ってね、直るかな？」', bad:'「うわ最悪！配信切る！」',
+    hype:['「対応早くて助かる！」「声だけでも最高！」','「神回きたー！」'], badC:['「事故ｗｗ」「大丈夫？」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！アンチっぽいコメントが流れてしまった！',
+    best:'「いろんな意見ありがとう！これからもステージで実力見せるね！」', safe:'「スルーして次の質問いきまーす！」', bad:'「は？うるさいんだけど！」',
+    hype:['「大人な神対応！！」「好感度爆上がり！」','「推しになってよかった！」'], badC:['「うわ空気凍った…」「大丈夫？」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！新曲のネタバレを言いかけてる！',
+    best:'「ストップ〜！続きは今度のライブでのお楽しみ！（ウィンク）」', safe:'「あっ、それ言っちゃダメなやつ！」', bad:'「全部言っちゃえよ〜！」',
+    hype:['「セーフ！ｗ」「楽しみすぎて寝れん！」','「切り抜き決定ｗｗ」'], badC:['「スタッフさんに怒られるぞｗ」「事故ｗ」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！スマホスタンドが倒れて天井が映った！',
+    best:'「『天井の照明さん』もゲスト登場〜！すぐ直すね！」', safe:'「ごめんごめん、今直す！」', bad:'「誰だよ倒したの！」',
+    hype:['「天井トーク天才ｗｗ」「可愛すぎるｗ」','「神対応すぎるw」'], badC:['「画面酔うｗ」「草」'] },
+  { kind:'comment', prompt:'コメント「今すぐアカペラで1フレーズ歌って！」と無茶振りが殺到！',
+    best:'「よし、特別にサビだけ生歌プレゼントするね！」', safe:'「ちょっと恥ずかしいから今度ね！」', bad:'「無理です、ムリムリ！」',
+    hype:['「生歌うますぎ！！」「鳥肌立った！」','「保存した！」'], badC:['「残念〜」「ぴえん」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！配信スマホのバッテリー残量が残り5%に！',
+    best:'「あと少しで落ちちゃうから、充電器繋ぐまで全力で愛を叫ぶね！」', safe:'「あ、充電やばいかも！」', bad:'「もう落ちたらその時はその時で！」',
+    hype:['「急いで充電器持ってきてー！」「愛が重い（最高）」','「沼った」'], badC:['「本当に落ちるぞｗ」「草」'] },
+  { kind:'pinch', prompt:'⚠️ ピンチ！BGMの音がズレてしまった！',
+    best:'「ズレてるならハンドクラップでリズム作ろう！」', safe:'「音止めまーす！」', bad:'「スタッフさーん！ちゃんとして！」',
+    hype:['「生セッション最高！！」「プロすぎる！」','「神対応！」'], badC:['「ぐだぐだｗ」「事故ｗ」'] },
+];
+
+const tt = { active: false, uid: null, soloMemberId: null, rounds: [], i: 0, viewers: 120, likes: 350, buzz: 20, t: 9, tid: null, opts: [], ans: false };
+
+function startTikTokLive(uid, soloMemberId = null) {
+  SFX.click();
+  tt.active = true; tt.uid = uid; tt.soloMemberId = soloMemberId;
+  tt.rounds = [...TIKTOK_POOL].sort(() => Math.random() - 0.5).slice(0, 4);
+  tt.i = 0;
+  tt.viewers = soloMemberId ? (50 + state.stageRank * 80) : (80 + state.stageRank * 140);
+  tt.likes = soloMemberId ? (140 + state.stageRank * 140) : (200 + state.stageRank * 220);
+  tt.buzz = 20;
+
+  const spId = soloMemberId || state.memberIds[Math.floor(Math.random() * state.memberIds.length)];
+  const sp = MEMBER_MAP[spId] || MEMBER_MAP[state.memberIds[0]];
+  const spG = GROUP_MAP[sp.g];
+
+  setText('tt-group-name', soloMemberId ? `${sp.name}（個人LIVE）` : `${state.groupName} 公式`);
+  const av = $('tt-group-av'); if (av) { av.style.background = spG.color; av.textContent = sp.name.slice(0, 1); }
+  const mc = $('tt-member-card'); if (mc) { mc.style.background = spG.color; mc.textContent = sp.name.slice(0, 1); }
+  setText('tt-member-caption', soloMemberId ? `${sp.name}が個人配信中！` : `${sp.name}（${spG.name}）がグループ配信中！`);
+  setHTML('tt-comments', soloMemberId
+    ? `<div class="tt-cmt hype">${sp.name}の個人LIVEきたー！！</div><div class="tt-cmt">ソロ配信待ってました！</div>`
+    : `<div class="tt-cmt hype">公式グループ配信きたー！！</div><div class="tt-cmt">みんな揃って最高！</div>`
+  );
+  updateTikTokHud();
+  removeClass('tiktok-overlay', 'hidden');
+  showTikTokRound();
+}
+
+function updateTikTokHud() {
+  setText('tt-round-label', `${Math.min(tt.i + 1, 4)} / 4`);
+  setText('tt-viewers', tt.viewers.toLocaleString());
+  setText('tt-likes', tt.likes.toLocaleString());
+  const pct = Math.max(0, Math.min(100, tt.buzz));
+  setText('tt-buzz-pct', `${pct}%`);
+  const bf = $('tt-buzz-fill'); if (bf) bf.style.width = `${pct}%`;
+}
+
+function pushTikTokComment(text, cls = '') {
+  const wrap = $('tt-comments'); if (!wrap) return;
+  const div = document.createElement('div');
+  div.className = `tt-cmt ${cls}`;
+  div.textContent = text;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function spawnTikTokHeart() {
+  if (!tt.active) return;
+  tt.likes += 5;
+  setText('tt-likes', tt.likes.toLocaleString());
+  const stage = $('tt-stage'); if (!stage) return;
+  const h = document.createElement('div');
+  h.className = 'tt-heart-float';
+  h.style.right = `${18 + Math.random() * 55}px`;
+  h.textContent = Math.random() < 0.5 ? '❤️' : '💖';
+  stage.appendChild(h);
+  setTimeout(() => h.remove(), 1100);
+}
+
+function showTikTokRound() {
+  tt.ans = false; tt.t = 9;
+  const q = tt.rounds[tt.i];
+  setText('tt-event-badge', q.kind === 'pinch' ? '⚠️ ハプニング・ピンチ発生！' : '💬 ファンコメント対応');
+  setText('tt-prompt', q.prompt);
+  tt.opts = [
+    { k: 'best', t: q.best, c: q.hype },
+    { k: 'safe', t: q.safe, c: ['「うんうん、わかる！」'] },
+    { k: 'bad',  t: q.bad,  c: q.badC },
+  ].sort(() => Math.random() - 0.5);
+  setHTML('tt-choices', tt.opts.map((o, idx) =>
+    `<button class="tt-choice-btn" onclick="answerTikTok('${o.k}', ${idx})">${o.t}</button>`
+  ).join(''));
+  updateTikTokHud();
+
+  clearInterval(tt.tid); let lb = 3;
+  tt.tid = setInterval(() => {
+    tt.t = Math.max(0, tt.t - 0.1);
+    setText('tt-timer-num', `${tt.t.toFixed(1)}s`);
+    const b = $('tt-tbar'); if (b) { b.style.width = `${(tt.t / 9) * 100}%`; b.classList.toggle('warn', tt.t <= 3); }
+    if (tt.t <= lb && tt.t > 0) { SFX.tick(); lb--; }
+    if (tt.t <= 0) { clearInterval(tt.tid); answerTikTok('to', -1); }
+  }, 100);
+}
+
+function answerTikTok(k, idx) {
+  if (tt.ans) return;
+  tt.ans = true; clearInterval(tt.tid);
+  document.querySelectorAll('.tt-choice-btn').forEach(b => b.disabled = true);
+  if (k === 'best') {
+    tt.viewers += 180 + Math.floor(Math.random() * 140);
+    tt.likes += 650 + Math.floor(Math.random() * 400);
+    tt.buzz = Math.min(100, tt.buzz + 22);
+    SFX.correct(); spawnTikTokHeart(); spawnTikTokHeart();
+    (tt.opts[idx]?.c || []).forEach(msg => pushTikTokComment(msg, 'hype'));
+  } else if (k === 'safe') {
+    tt.viewers += 50;
+    tt.likes += 180;
+    tt.buzz = Math.min(100, tt.buzz + 10);
+    SFX.great();
+    pushTikTokComment('「いいね〜！」');
+  } else {
+    tt.viewers = Math.max(20, tt.viewers - 90);
+    tt.buzz = Math.max(5, tt.buzz - 10);
+    SFX.wrong();
+    pushTikTokComment(k === 'to' ? '「おーい固まった？ｗ」' : (tt.opts[idx]?.c?.[0] || '「大丈夫？ｗ」'), 'bad');
+  }
+  updateTikTokHud();
+  setTimeout(() => {
+    tt.i++;
+    if (tt.i < 4) showTikTokRound();
+    else finishTikTokLive();
+  }, 950);
+}
+
+function abortTikTok() {
+  tt.active = false; clearInterval(tt.tid);
+  addClass('tiktok-overlay', 'hidden');
+}
+
+function finishTikTokLive() {
+  tt.active = false; clearInterval(tt.tid);
+  addClass('tiktok-overlay', 'hidden');
+  const rank = tt.buzz >= 85 ? 'S' : tt.buzz >= 60 ? 'A' : tt.buzz >= 35 ? 'B' : 'C';
+  const gainFans = Math.round(tt.viewers * (tt.soloMemberId ? 0.35 : 0.45));
+  const gainExp = 45 + tt.buzz;
+  setText('ttr-badge', tt.soloMemberId ? `📱 個人TikTok LIVE 配信終了！` : `📱 グループTikTok LIVE 配信終了！`);
+  setText('ttr-rank', `バズりランク ${rank}`);
+  setHTML('ttr-stats', `
+    <span class="badge b-cyan">最終同接 ${tt.viewers.toLocaleString()}</span>
+    <span class="badge b-pink">❤️ ${tt.likes.toLocaleString()}</span>
+    <span class="badge b-gold">新規ファン +${gainFans}</span>
+    <span class="badge b-violet">EXP +${gainExp}</span>
+  `);
+  if (tt.soloMemberId) {
+    finishMemberTodayAction(tt.soloMemberId, 'tt_solo', Math.round(tt.buzz * 0.4), gainFans, `ランク${rank}`);
+    SFX.fanfare(); fireConfetti();
+    openModal('modal-tt-result');
+  } else if (tt.uid) {
+    completeGroupEventAll(tt.uid, `公式TikTok配信（ランク${rank}）`, gainExp, gainFans);
+  } else {
+    grantGroupExp(gainExp, gainFans, [1, 1, 3, 2, 2]);
+    addLog(`📱 公式TikTok配信（同接${tt.viewers} / ランク${rank}）`);
+    SFX.fanfare(); fireConfetti();
+    openModal('modal-tt-result');
+    renderHome();
+  }
+}
+
+// =========================================================================
+// 9. RESET, CONFETTI, SAFE BOOT
+// =========================================================================
+function executeReset() {
+  closeModal('modal-reset');
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  state = createDefaultState();
+  builder = { filter: 'all', selected: [], leader: null, center: null, editing: false };
+  const inp = $('input-group-name'); if (inp) inp.value = '';
+  openBuilder(false);
+  showToast('データをリセットしました');
+}
+function fireConfetti() {
+  const c = $('confetti-canvas'); if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const cols = ['#ff4fa3', '#22d3ee', '#fbbf24', '#34d399', '#a855f7', '#fff'];
+  const ps = Array.from({ length: 75 }, () => ({
+    x: c.width * 0.5 + (Math.random() - 0.5) * 160, y: c.height * 0.42,
+    vx: (Math.random() - 0.5) * 11, vy: -6 - Math.random() * 8,
+    sz: 5 + Math.random() * 6, col: cols[Math.floor(Math.random() * cols.length)], life: 1,
+  }));
+  (function tick() {
+    ctx.clearRect(0, 0, c.width, c.height); let alive = false;
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life -= 0.015;
+      if (p.life > 0) { alive = true; ctx.globalAlpha = p.life; ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.sz, p.sz * 0.65); }
+    }
+    if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+(function boot() {
+  try {
+    if (load()) {
+      state.memberIds.forEach(ensureMemberData);
+      if (!state.groupEvents || !state.groupEvents.length) generateWeeklySchedule();
+      switchTab('home');
+      if (!state.stamps[state.dayIdx]) openStampModal();
+    } else {
+      openBuilder(false);
+    }
+  } catch (e) {
+    state = createDefaultState();
+    openBuilder(false);
+  }
+})();
+</script>
+</body>
+</html>
